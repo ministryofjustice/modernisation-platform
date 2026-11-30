@@ -28,6 +28,7 @@ allowed_access := [
   "mwaa-user",
   "platform-engineer-admin",
   "read-only",
+  "s3-upload",
   "secrets-manager-editor",
   "reporting-operations",
   "sandbox",
