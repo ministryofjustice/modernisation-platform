@@ -67,6 +67,10 @@
           "level": "developer"
         },
         {
+          "sso_group_name": "laa-soa-developers",
+          "level": "s3-upload"
+        },
+        {
           "sso_group_name": "laa-sre-admins",
           "level": "instance-management"
         },
@@ -98,6 +102,10 @@
         {
           "sso_group_name": "laa-ccms-ebs-developers",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-soa-developers",
+          "level": "s3-upload"
         },
         {
           "sso_group_name": "laa-sre-admins",
