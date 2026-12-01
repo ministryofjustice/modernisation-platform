@@ -143,3 +143,9 @@ presets:
       SNSTopic:
         - property: tag:component
           value: "secure-baselines"
+      IAMRole:
+        - property: name
+          value: "WizAccess-Role"
+      IAMPolicy:
+        - type: glob
+          value: "*Wiz*"
