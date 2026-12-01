@@ -76,6 +76,11 @@ data "aws_iam_policy_document" "bucket_policy" {
       identifiers = ["*"]
     }
     condition {
+      test     = "StringEquals"
+      variable = "aws:PrincipalOrgID"
+      values   = [data.aws_organizations_organization.root_account.id]
+    }
+    condition {
       test     = "ForAnyValue:StringLike"
       variable = "aws:PrincipalOrgPaths"
       values   = ["${data.aws_organizations_organization.root_account.id}/*/${local.environment_management.modernisation_platform_organisation_unit_id}/*"]
@@ -210,6 +215,11 @@ data "aws_iam_policy_document" "software_bucket_policy" {
     principals {
       type        = "AWS"
       identifiers = ["*"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:PrincipalOrgID"
+      values   = [data.aws_organizations_organization.root_account.id]
     }
     condition {
       test     = "ForAnyValue:StringLike"
