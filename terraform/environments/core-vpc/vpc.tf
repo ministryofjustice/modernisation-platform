@@ -403,6 +403,9 @@ resource "aws_iam_role" "member_delegation_read_only" {
           },
           "Action" : "sts:AssumeRole",
           "Condition" : {
+            "StringEquals" : {
+              "aws:PrincipalOrgID" : data.aws_organizations_organization.root_account.id
+            },
             "ForAnyValue:StringLike" : {
               "aws:PrincipalOrgPaths" : ["${data.aws_organizations_organization.root_account.id}/*/${local.environment_management.modernisation_platform_organisation_unit_id}/*"]
             }

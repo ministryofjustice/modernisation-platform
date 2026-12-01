@@ -64,9 +64,14 @@ resource "aws_iam_role" "ip_usage_metrics_read" {
     Statement = [{
       Effect = "Allow",
       Principal = {
-        AWS = "arn:aws:iam::${local.environment_management.account_ids["core-logging-production"]}:root"
+        AWS = "arn:aws:iam::${local.environment_management.account_ids["core-logging-production"]}:role/IPUsageLambdaRole"
       },
-      Action = "sts:AssumeRole"
+      Action = "sts:AssumeRole",
+      Condition = {
+        StringEquals = {
+          "aws:PrincipalOrgID" = data.aws_organizations_organization.root_account.id
+        }
+      }
     }]
   })
 }
