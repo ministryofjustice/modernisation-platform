@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
 
       - name: Decrypt account data
-        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@5ec14e836f3de882a84f1c0b919645846a9d4f8e # v6.2.13
+        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@e871a076bef153a7d88291992f745cff81b54443 # v6.5.1
         with:
           environment_management: ${{ inputs.environment_management }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
@@ -70,7 +70,7 @@ jobs:
           role-skip-session-tagging: true
 
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: scripts/internal/resource-discovery/go.mod
           cache-dependency-path: scripts/internal/resource-discovery/go.sum
