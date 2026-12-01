@@ -48,7 +48,7 @@ defaults:
 
 jobs:
   fetch-secrets:
-    uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@5ec14e836f3de882a84f1c0b919645846a9d4f8e # v6.2.13
+    uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@e871a076bef153a7d88291992f745cff81b54443 # v6.5.1
     permissions:
       id-token: write
       contents: read
@@ -76,7 +76,7 @@ jobs:
           persist-credentials: false
 
       - name: Decrypt account data
-        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@5ec14e836f3de882a84f1c0b919645846a9d4f8e # v6.2.13
+        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@e871a076bef153a7d88291992f745cff81b54443 # v6.5.1
         with:
           environment_management: ${{ needs.fetch-secrets.outputs.environment_management }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
