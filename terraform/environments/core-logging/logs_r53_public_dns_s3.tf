@@ -93,8 +93,8 @@ data "aws_iam_policy_document" "r53_public_dns_logs_bucket_policy" {
     actions   = ["s3:ListBucket"]
     resources = ["arn:aws:s3:::modernisation-platform-logs-r53-public-dns-logs"]
     principals {
-      type        = "*"
-      identifiers = ["*"]
+      type        = "Service"
+      identifiers = ["firehose.amazonaws.com"]
     }
     condition {
       test     = "StringEquals"
