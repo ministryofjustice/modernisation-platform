@@ -187,7 +187,10 @@
   "github-oidc-team-repositories": [
     "ministryofjustice/ccms-payments-received",
     "ministryofjustice/ccms-financial-transfers",
-    "ministryofjustice/laa-ccms-ebs-scripts"
+    "ministryofjustice/laa-ccms-ebs-scripts",
+    "ministryofjustice/laa-monthly-payment-load"
   ],
-  "go-live-date": ["2023-05-26"]
+  "go-live-date": [
+    "2023-05-26"
+  ]
 }
