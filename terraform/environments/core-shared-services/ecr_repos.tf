@@ -992,7 +992,9 @@ module "ebs_sftp_ecr_repo" {
 
   push_principals = [
     "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-development"]}:root",
-    "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-development"]}:role/modernisation-platform-oidc-cicd"
+    "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-development"]}:role/modernisation-platform-oidc-cicd",
+    "arn:aws:iam::${local.environment_management.account_ids["ccms-feasibility-development"]}:root",
+    "arn:aws:iam::${local.environment_management.account_ids["ccms-feasibility-development"]}:role/modernisation-platform-oidc-cicd"
   ]
 
   pull_principals = [
@@ -1000,7 +1002,9 @@ module "ebs_sftp_ecr_repo" {
     "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-test"]}:root",
     "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-preproduction"]}:root",
     "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-production"]}:root",
-    "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-development"]}:role/modernisation-platform-oidc-cicd"
+    "arn:aws:iam::${local.environment_management.account_ids["ccms-ebs-development"]}:role/modernisation-platform-oidc-cicd",
+    "arn:aws:iam::${local.environment_management.account_ids["ccms-feasibility-development"]}:root",
+    "arn:aws:iam::${local.environment_management.account_ids["ccms-feasibility-development"]}:role/modernisation-platform-oidc-cicd"
   ]
 
   enable_retrieval_policy_for_lambdas = [
@@ -1008,6 +1012,7 @@ module "ebs_sftp_ecr_repo" {
     "arn:aws:lambda:eu-west-2:${local.environment_management.account_ids["ccms-ebs-preproduction"]}:function:ccms-ebs-preproduction-process-file*",
     "arn:aws:lambda:eu-west-2:${local.environment_management.account_ids["ccms-ebs-production"]}:function:ccms-ebs-production-process-file*",
     "arn:aws:lambda:eu-west-2:${local.environment_management.account_ids["ccms-ebs-test"]}:function:ccms-ebs-test-process-file*",
+    "arn:aws:lambda:eu-west-2:${local.environment_management.account_ids["ccms-feasibility-development"]}:function:ccms-file-transfer-feasibility-process-file*",
   ]
 
   tags_common = local.tags
