@@ -1,0 +1,27 @@
+{
+  "account-type": "member",
+  "codeowners": "n/a, splink_benchmarking",
+  "environments": [
+    {
+      "name": "development",
+      "access": [
+        {
+          "sso_group_name": "https://github.com/orgs/ministryofjustice/teams/splink_benchmarking/",
+          "level": "sandbox"
+        }
+      ],
+      "nuke": ""
+    }
+  ],
+  "tags": {
+    "application": "splink-benchmarking",
+    "business-unit": "HQ",
+    "service-area": "Data Linking Hub",
+    "infrastructure-support": "data_linking_team@justice.gov.uk",
+    "owner": "data_linking_team@justice.gov.uk",
+    "slack-channel": "data_linking_team",
+    "critical-national-infrastructure": false
+  },
+  "github-oidc-team-repositories": [],
+  "go-live-date": ""
+}
