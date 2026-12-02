@@ -46,6 +46,10 @@
         {
           "sso_group_name": "modernisation-platform-audit",
           "level": "security-audit"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ],
       "nuke": "exclude"
@@ -89,6 +93,10 @@
         {
           "sso_group_name": "modernisation-platform-audit",
           "level": "security-audit"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ]
     },
@@ -131,6 +139,10 @@
         {
           "sso_group_name": "modernisation-platform-audit",
           "level": "security-audit"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         },
         {
           "sso_group_name": "laa-ccms-security-testing-kpmg",

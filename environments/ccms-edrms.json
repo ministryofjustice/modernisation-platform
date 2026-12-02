@@ -29,6 +29,10 @@
         {
           "sso_group_name": "laa-cyber-security-team",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ],
       "nuke": "exclude"
@@ -60,6 +64,10 @@
         {
           "sso_group_name": "laa-cyber-security-team",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ]
     },
@@ -90,6 +98,10 @@
         {
           "sso_group_name": "laa-ccms-security-testing-kpmg",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ]
     },

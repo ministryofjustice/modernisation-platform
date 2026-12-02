@@ -35,6 +35,10 @@
         {
           "sso_group_name": "laa-soa-dba-temp",
           "level": "sandbox"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ],
       "nuke": "exclude"
@@ -66,6 +70,10 @@
         {
           "sso_group_name": "laa-soa-developers",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ]
     },
@@ -100,6 +108,10 @@
         {
           "sso_group_name": "laa-ccms-security-testing-kpmg",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-upload"
         }
       ]
     },
