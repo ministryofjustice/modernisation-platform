@@ -78,6 +78,10 @@
         {
           "sso_group_name": "probation-de",
           "level": "sandbox"
+        },
+        {
+          "sso_group_name": "hmpps-pds-platform-devs",
+          "level": "sandbox"
         }
       ],
       "nuke": "exclude"
