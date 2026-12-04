@@ -11,6 +11,9 @@
       "name": "dns"
     },
     {
+      "name": "github-actions-runners"
+    },
+    {
       "name": "github-audit-log-stream"
     },
     {
@@ -21,7 +24,10 @@
     },
     {
       "name": "github-sts"
-    }
+    },
+    {
+      "name": "registry"
+    },
   ],
   "environments": [
     {
