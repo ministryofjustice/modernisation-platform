@@ -50,7 +50,7 @@
     "business-unit": "HMPPS",
     "service-area": "Creating Future Opportunities - CFO",
     "infrastructure-support": "daresbury-ict-admin@justice.gov.uk",
-    "owner": "Andrew.Grocott@justice.gov.uk",
+    "owner": "daresbury-ict-admin@justice.gov.uk",
     "slack-channel": "hmpps-cfo-ict-team",
     "critical-national-infrastructure": false
   },
