@@ -75,6 +75,10 @@ output "ssm_session_access" {
   value = aws_ssoadmin_permission_set.modernisation_platform_ssm_session_access.arn
 }
 
+output "s3_upload" {
+  value = aws_ssoadmin_permission_set.modernisation_platform_s3_upload.arn
+}
+
 output "ssoadmin_instances" {
   value = data.aws_ssoadmin_instances.default
 }

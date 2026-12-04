@@ -1,7 +1,7 @@
 ---
 owner_slack: "#modernisation-platform"
 title: Platform User Roles
-last_reviewed_on: 2026-11-25
+last_reviewed_on: 2026-12-04
 review_in: 6 months
 ---
 
@@ -137,15 +137,25 @@ This is a legacy role and will not be generally available.
 
 ### s3-upload
 
-Created for users who need to manage S3 buckets
+Created for users who need to upload and read artefacts in the platform's shared
+image artefact bucket.
 
-- Log into the Console
-- If the S3 bucket is in the same AWS account, you can view and manage the bucket directly through the S3 console interface.
-- If the S3 bucket is located in a different AWS account, you will not see it directly in your console. Instead, use the following URL format to access the bucket:
+- Log into the console.
+- List objects and versions, read objects, and upload objects in the shared
+  artefact bucket, subject to the bucket and KMS key policies.
+- Use KMS operations needed to read and upload encrypted artefacts, subject to
+  the key policy. The role does not grant general S3 bucket administration or
+  AWS-wide read-only access.
 
-  https://eu-west-2.console.aws.amazon.com/s3/buckets/my-test-bucket?region=eu-west-2&bucketType=general&tab=objects
+The bucket is in another AWS account, so open it using its direct S3 console URL.
+It will not appear in the signed-in account's bucket list.
 
-  Replace `my-test-bucket` with the actual name of the bucket you wish to access.
+Assign this role with `"level": "s3-upload"` in an environment's access block.
+Platform maintainers must apply `terraform/single-sign-on` first to create the
+permission set and publish its ARN, then apply
+`terraform/environments/bootstrap/single-sign-on` for the affected accounts.
+For a new access level, add its permission set, output, and account-assignment
+filter as well as adding it to the allowed access list.
 
 ### platform-engineer-admin
 
