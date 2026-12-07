@@ -13,9 +13,7 @@
     "AD_HMPP_DCS": ["${ad-hmpp-dc-a}", "${ad-hmpp-dc-b}"],
     "AD_HMPP_DCS_ALL": [
       "${ad-hmpp-dc-a}",
-      "${ad-hmpp-dc-b}",
-      "${ad-hmpp-dc-azure-1}",
-      "${ad-hmpp-dc-azure-2}"
+      "${ad-hmpp-dc-b}"
     ],
     "AD_HMPP_RD_LICENSING": ["${ad-hmpp-rdlic}"],
     "AD_AZURE_DCS": ["${ad-azure-dc-a}", "${ad-azure-dc-b}"],
