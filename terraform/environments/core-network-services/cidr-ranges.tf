@@ -40,16 +40,8 @@ locals {
     youth-justice-networking-production = "10.20.224.0/21"
     xsiam-prod-vpc                      = "10.180.96.0/22"
     moj-avd-001                         = "10.192.64.0/21"
-
-    # hmpps azure cidr ranges
-    noms-live-vnet         = "10.40.0.0/18"
-    noms-mgmt-live-vnet    = "10.40.128.0/20"
-    noms-transit-live-vnet = "10.40.160.0/20"
-    noms-test-vnet         = "10.101.0.0/16"
-    noms-mgmt-vnet         = "10.102.0.0/16"
-    noms-transit-live-fw-1 = "52.142.189.118/32"
-    moj-smtp-relay1        = "10.180.104.100/32"
-    moj-smtp-relay2        = "10.180.105.100/32"
+    moj-smtp-relay1                     = "10.180.104.100/32"
+    moj-smtp-relay2                     = "10.180.105.100/32"
 
     # hmpps aws cidr ranges
     delius-eng-dev                    = "10.161.98.0/25"
@@ -148,12 +140,9 @@ locals {
 
     mojo-end-user-devices = "10.0.0.0/8"
     dom1-dcs              = "10.0.0.0/8"
-    ad-hmpp-dc-azure-1    = "10.40.128.196/32"
-    ad-hmpp-dc-azure-2    = "10.40.0.133/32"
     ad-hmpp-dc-a          = "10.27.136.5/32" # see https://github.com/ministryofjustice/modernisation-platform/issues/5970
     ad-hmpp-dc-b          = "10.27.137.5/32" # and https://dsdmoj.atlassian.net/wiki/x/3oCKGAE
     ad-hmpp-rdlic         = "10.27.138.6/32" # ditto
-    ad-azure-dc-azure-1   = "10.102.0.196/32"
     ad-azure-dc-a         = "10.20.104.5/32" # ditto
     ad-azure-dc-b         = "10.20.106.5/32" # ditto
     ad-azure-rdlic        = "10.20.108.6/32" # ditto

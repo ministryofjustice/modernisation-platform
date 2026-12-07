@@ -314,34 +314,6 @@
     "destination_port": "5432",
     "protocol": "TCP"
   },
-  "noms_test_vnet_to_mp_hmpps_development": {
-    "action": "PASS",
-    "source_ip": "${noms-test-vnet}",
-    "destination_ip": "${hmpps-development}",
-    "destination_port": "$AZURE_FIXNGO_MP_TCP",
-    "protocol": "TCP"
-  },
-  "mp_hmpps_development_to_noms_test_vnet": {
-    "action": "PASS",
-    "source_ip": "${hmpps-development}",
-    "destination_ip": "${noms-test-vnet}",
-    "destination_port": "$AZURE_FIXNGO_MP_TCP",
-    "protocol": "TCP"
-  },
-  "noms_mgmt_vnet_to_mp_hmpps_development": {
-    "action": "PASS",
-    "source_ip": "${noms-mgmt-vnet}",
-    "destination_ip": "${hmpps-development}",
-    "destination_port": "$AZURE_FIXNGO_MP_TCP",
-    "protocol": "TCP"
-  },
-  "mp_hmpps_development_to_noms_mgmt_vnet": {
-    "action": "PASS",
-    "source_ip": "${hmpps-development}",
-    "destination_ip": "${noms-mgmt-vnet}",
-    "destination_port": "$AZURE_FIXNGO_MP_TCP",
-    "protocol": "TCP"
-  },
   "mp_hmpps_development_to_mp_ad_azure_dcs_TCP": {
     "action": "PASS",
     "source_ip": "${hmpps-development}",
