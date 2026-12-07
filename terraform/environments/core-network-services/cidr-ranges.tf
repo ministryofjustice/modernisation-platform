@@ -42,7 +42,6 @@ locals {
     moj-avd-001                         = "10.192.64.0/21"
 
     # hmpps azure cidr ranges
-    noms-mgmt-live-vnet    = "10.40.128.0/20"
     noms-transit-live-vnet = "10.40.160.0/20"
     noms-test-vnet         = "10.101.0.0/16"
     noms-mgmt-vnet         = "10.102.0.0/16"
