@@ -25,8 +25,6 @@
       "${ad-azure-dc-azure-1}"
     ],
     "AD_AZURE_RD_LICENSING": ["${ad-azure-rdlic}"],
-    "AZURE_PROD": ["${noms-live-vnet}", "${noms-mgmt-live-vnet}"],
-    "AZURE_DEVTEST": ["${noms-test-vnet}", "${noms-mgmt-vnet}"],
     "DATA_ENGINEERING": [
       "${data-engineering-dev}",
       "${data-engineering-prod}",
