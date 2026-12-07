@@ -19,8 +19,7 @@
     "AD_AZURE_DCS": ["${ad-azure-dc-a}", "${ad-azure-dc-b}"],
     "AD_AZURE_DCS_ALL": [
       "${ad-azure-dc-a}",
-      "${ad-azure-dc-b}",
-      "${ad-azure-dc-azure-1}"
+      "${ad-azure-dc-b}"
     ],
     "AD_AZURE_RD_LICENSING": ["${ad-azure-rdlic}"],
     "DATA_ENGINEERING": [
