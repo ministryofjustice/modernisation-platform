@@ -42,7 +42,6 @@ locals {
     moj-avd-001                         = "10.192.64.0/21"
 
     # hmpps azure cidr ranges
-    noms-transit-live-vnet = "10.40.160.0/20"
     noms-transit-live-fw-1 = "52.142.189.118/32"
     moj-smtp-relay1        = "10.180.104.100/32"
     moj-smtp-relay2        = "10.180.105.100/32"
