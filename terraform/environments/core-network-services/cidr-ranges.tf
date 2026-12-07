@@ -40,11 +40,8 @@ locals {
     youth-justice-networking-production = "10.20.224.0/21"
     xsiam-prod-vpc                      = "10.180.96.0/22"
     moj-avd-001                         = "10.192.64.0/21"
-
-    # hmpps azure cidr ranges
-    noms-transit-live-fw-1 = "52.142.189.118/32"
-    moj-smtp-relay1        = "10.180.104.100/32"
-    moj-smtp-relay2        = "10.180.105.100/32"
+    moj-smtp-relay1                     = "10.180.104.100/32"
+    moj-smtp-relay2                     = "10.180.105.100/32"
 
     # hmpps aws cidr ranges
     delius-eng-dev                    = "10.161.98.0/25"
