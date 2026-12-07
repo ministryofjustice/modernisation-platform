@@ -1,7 +1,7 @@
 ---
 owner_slack: "#modernisation-platform"
 title: Web Application Firewall (WAF) Module
-last_reviewed_on: 2026-08-21
+last_reviewed_on: 2026-12-07
 review_in: 6 months
 ---
 
@@ -9,7 +9,7 @@ review_in: 6 months
 
 ## Deploying a Web Application Firewall in the Modernisation Platform
 
-You can use the [modernisation-platform-terraform-waf](https://github.com/ministryofjustice/modernisation-platform-terraform-waf) module to create an [AWS WAF (Web Application Firewall)](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) configuration in your account.
+You can use the [modernisation-platform-terraform-aws-waf](https://github.com/ministryofjustice/modernisation-platform-terraform-aws-waf) module to create an [AWS WAF (Web Application Firewall)](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) configuration in your account.
 
 The module supports:
 
@@ -25,7 +25,7 @@ You can associate the WAF with one or more AWS resources (e.g., Application Load
 
 ```hcl
 module "waf" {
-  source                      = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-waf?ref=v2.0.0"
+  source                      = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-aws-waf?ref=v2.1.2"
   enable_pagerduty_integration = true
   enable_ddos_protection = true
   ddos_rate_limit        = 5000
@@ -93,11 +93,11 @@ To use this module you must:
 - [AWS WAF Documentation](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html)
 - [AWS Firewall Manager Documentation](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html)
 - [AWS Shield and DDoS Protection](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)
-- [Module source code on GitHub](https://github.com/ministryofjustice/modernisation-platform-terraform-waf)
+- [Module source code on GitHub](https://github.com/ministryofjustice/modernisation-platform-terraform-aws-waf)
 
 ---
 
 ## Support
 
 To raise an issue with this module, please create a ticket in the  
-[Modernisation Platform repository](https://github.com/ministryofjustice/modernisation-platform-terraform-waf/issues).
+[Modernisation Platform repository](https://github.com/ministryofjustice/modernisation-platform-terraform-aws-waf/issues).
