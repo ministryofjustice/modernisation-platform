@@ -25,7 +25,7 @@ locals {
     tipstaff                                    = "tipstaff.service.justice.gov.uk",
     tribunals                                   = "tribunals.gov.uk",
     wardship                                    = "wardship-agreements-register.service.justice.gov.uk"
-    legalservices                               = "legalservices.gov.uk"
+    legalservices                               = "aws.prd.legalservices.gov.uk"
     laa                                         = "laa.service.justice.gov.uk"
   }
 
