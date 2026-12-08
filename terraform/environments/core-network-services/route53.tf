@@ -452,7 +452,7 @@ resource "aws_route53_record" "cwa_acm_validation" {
 }
 
 # 7thDec2026 - The following Private Zone CNAME record is added for CWA SAFE DB3 new ACM certificate validation for aws.prd.legalservices.gov.uk domain.
-resource "aws_route53_record" "cwa_acm_validation" {
+resource "aws_route53_record" "cwa_aws_prd_acm_validation" {
   zone_id = aws_route53_zone.private_application_zones["aws-prd-legalservices-gov-uk"].zone_id
   name    = "_266c42899f6b2419e79da04fa93f0e19.aws.prd.legalservices.gov.uk."
   type    = "CNAME"
