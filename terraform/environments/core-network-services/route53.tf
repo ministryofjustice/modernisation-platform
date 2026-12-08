@@ -459,7 +459,7 @@ resource "aws_route53_record" "cwa_aws_prd_acm_validation" {
   ttl     = 300
   records = ["_e448d30eeed214fd4ed4ab5e0849fd2a.wzccmgtwzk.acm-validations.aws."]
 }
-  
+
 # The following CNAME record is added for LAA-Production-CWA-ALB and AWS certificate validation for legalservices.gov.uk domain.
 resource "aws_route53_record" "cwa_alb_cert_validation" {
   zone_id = aws_route53_zone.application_zones["legalservices"].zone_id
