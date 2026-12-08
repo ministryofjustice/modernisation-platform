@@ -1097,7 +1097,7 @@ data "aws_iam_policy_document" "sandbox_additional" {
     # This allows the sandbox role to update QuickSight groups which are linked to Identity Center
 
     resources = [
-      "arn:aws:sso::${local.environment_management.aws_organizations_root_account_id}:application/ssoins-7535d9af4f41fb26/*" 
+      "arn:aws:sso::${local.environment_management.aws_organizations_root_account_id}:application/ssoins-7535d9af4f41fb26/*"
     ]
   }
 
@@ -1147,7 +1147,7 @@ data "aws_iam_policy_document" "migration_additional" {
       "ssm-guiconnect:*",
       "sts:DecodeAuthorizationMessage"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
 
   statement {

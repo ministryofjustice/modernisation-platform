@@ -252,7 +252,7 @@ data "aws_iam_policy_document" "oidc_assume_role_core" {
   statement {
     sid       = "AllowOIDCToDecryptKMS"
     effect    = "Allow"
-    resources = ["*"] 
+    resources = ["*"]
     actions   = ["kms:Decrypt"]
   }
 
