@@ -24,9 +24,10 @@ locals {
     pra-register                                = "parental-responsibility-agreement.service.justice.gov.uk",
     tipstaff                                    = "tipstaff.service.justice.gov.uk",
     tribunals                                   = "tribunals.gov.uk",
-    wardship                                    = "wardship-agreements-register.service.justice.gov.uk"
-    legalservices                               = "legalservices.gov.uk"
-    laa                                         = "laa.service.justice.gov.uk"
+    wardship                                    = "wardship-agreements-register.service.justice.gov.uk",
+    legalservices                               = "legalservices.gov.uk",
+    laa                                         = "laa.service.justice.gov.uk",
+    aws-legalservices                           = "aws.prd.legalservices.gov.uk"
   }
 
   private-application-zones = {
@@ -449,6 +450,15 @@ resource "aws_route53_record" "cwa_acm_validation" {
   type    = "CNAME"
   ttl     = 300
   records = ["_54d71d558b4c0c85fe8c13a28323d320.wzccmgtwzk.acm-validations.aws."]
+}
+
+# The following CNAME record is added for CWA SAFE DB3 new ACM certificate DNS validation purpose only for aws.prd.legalservices.gov.uk domain.
+resource "aws_route53_record" "cwa_public_acm_validation" {
+  zone_id = aws_route53_zone.application_zones["aws-legalservices"].zone_id
+  name    = "_266c42899f6b2419e79da04fa93f0e19.aws.prd.legalservices.gov.uk."
+  type    = "CNAME"
+  ttl     = 300
+  records = ["_e448d30eeed214fd4ed4ab5e0849fd2a.wzccmgtwzk.acm-validations.aws."]
 }
 
 # 7thDec2026 - The following Private Zone CNAME record is added for CWA SAFE DB3 new ACM certificate validation for aws.prd.legalservices.gov.uk domain.
