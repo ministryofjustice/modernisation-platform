@@ -333,6 +333,12 @@ data "aws_iam_policy_document" "circleci_iam_policy" {
       "scheduler:UntagResource",
       "cloudwatch:DeleteAlarms",
       "cloudwatch:PutMetricAlarm",
+      "cloudwatch:DescribeAlarms",
+      "cloudwatch:PutMetricAlarm",
+      "cloudwatch:DeleteAlarms",
+      "cloudwatch:ListTagsForResource",
+      "cloudwatch:TagResource",
+      "cloudwatch:UntagResource",
       "lakeformation:RevokePermissions"
     ]
     resources = ["*"]
