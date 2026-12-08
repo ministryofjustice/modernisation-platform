@@ -26,8 +26,6 @@ resource "aws_iam_policy" "vpc_flow_log_publish_policy" {
 
 # Extrapolated from:
 # https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-cwl.html
-# tfsec ignore appropriate as wildcard in line with AWS published guidance
-# tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "vpc_flow_log_publish_policy" {
 
   #checkov:skip=CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints - This is limited to the log actions only"
@@ -125,7 +123,7 @@ resource "aws_iam_role" "member_shared_services" {
   )
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 resource "aws_iam_role_policy" "member_shared_services" {
   # checkov:skip=CKV_AWS_355: Resources are not known
   # checkov:skip=CKV_AWS_290: Resources are not known
@@ -155,7 +153,7 @@ resource "aws_iam_role_policy_attachment" "member_shared_services_readonly" {
 
 ## BEGIN: IAM for Instance Scheduler Lambda Function
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "instance-scheduler-lambda-function-policy" {
   statement {
     sid    = "AllowLambdaToCreateLogGroup"
@@ -254,7 +252,7 @@ data "aws_iam_policy_document" "oidc_assume_role_core" {
   statement {
     sid       = "AllowOIDCToDecryptKMS"
     effect    = "Allow"
-    resources = ["*"] #tfsec:ignore:aws-iam-no-policy-wildcards
+    resources = ["*"] 
     actions   = ["kms:Decrypt"]
   }
 
@@ -309,7 +307,6 @@ data "aws_iam_policy_document" "oidc_assume_role_core" {
 }
 
 ##### Cross Account Roles Admin #####
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "ssm-automation-execution-policy" {
   # checkov:skip=CKV_AWS_356
   statement {

@@ -149,7 +149,7 @@ resource "aws_security_group" "image_builder_security_group" {
   )
 }
 
-# tfsec:ignore:aws-vpc-no-public-egress-sgr
+
 resource "aws_security_group_rule" "image_builder_egress_443" {
   for_each          = module.vpc
   description       = "Allow traffic from image builder instances"
@@ -161,7 +161,7 @@ resource "aws_security_group_rule" "image_builder_egress_443" {
   security_group_id = aws_security_group.image_builder_security_group[each.key].id
 }
 
-# tfsec:ignore:aws-vpc-no-public-egress-sgr
+
 resource "aws_security_group_rule" "image_builder_egress_80" {
   for_each          = module.vpc
   description       = "Allow traffic from image builder instances"

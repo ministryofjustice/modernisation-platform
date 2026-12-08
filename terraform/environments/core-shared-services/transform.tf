@@ -317,7 +317,7 @@ resource "aws_iam_role" "member_shared_services_transform" {
   )
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 resource "aws_iam_role_policy" "member_shared_services_transform" {
   # checkov:skip=CKV_AWS_355: Resources limited to core-shared-services
   # checkov:skip=CKV_AWS_290: Resources limited to core-shared-services

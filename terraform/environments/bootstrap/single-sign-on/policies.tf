@@ -8,7 +8,6 @@ resource "aws_iam_policy" "common_policy" {
   policy   = data.aws_iam_policy_document.common_statements.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "common_statements" {
   statement {
     sid    = "denyPermissions"
@@ -100,7 +99,6 @@ resource "aws_iam_policy" "bedrock_policy" {
 }
 
 # source: https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-console
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "bedrock_console" {
   #checkov:skip=CKV_AWS_111: This is a service policy
   #checkov:skip=CKV_AWS_356: Needs to access multiple resources
@@ -193,7 +191,6 @@ data "aws_iam_policy_document" "secrets_manager_editor_additional" {
   }
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "developer_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -485,7 +482,6 @@ resource "aws_iam_policy" "data_engineering" {
   policy   = data.aws_iam_policy_document.data_engineering_additional.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "data_engineering_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -625,7 +621,6 @@ resource "aws_iam_policy" "analytics_engineering" {
   policy   = data.aws_iam_policy_document.analytics_engineering.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "analytics_engineering" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -669,7 +664,6 @@ resource "aws_iam_policy" "analytics_engineering_athena_additional" {
   policy   = data.aws_iam_policy_document.analytics_engineering_athena_additional.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "analytics_engineering_athena_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -748,7 +742,6 @@ resource "aws_iam_policy" "quicksight_administrator" {
   policy   = data.aws_iam_policy_document.quicksight_administrator_additional.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "quicksight_administrator_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -817,8 +810,6 @@ resource "aws_iam_policy" "platform_engineer_admin" {
   policy   = data.aws_iam_policy_document.platform_engineer_additional_additional.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
-#trivy:ignore:AVD-AWS-0345: Required for platform engineer access to S3 resources
 data "aws_iam_policy_document" "platform_engineer_additional_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -944,8 +935,6 @@ resource "aws_iam_policy" "sandbox" {
   policy   = data.aws_iam_policy_document.sandbox_additional.json
 }
 ##checks being skipped until policy has been amended##
-#tfsec:ignore:aws-iam-no-policy-wildcards
-#trivy:ignore:AVD-AWS-0345: Required for sandbox environment S3 access
 data "aws_iam_policy_document" "sandbox_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_111
@@ -1097,7 +1086,7 @@ data "aws_iam_policy_document" "sandbox_additional" {
       "workspaces-web:*",
       "workspaces:*"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
   statement {
     sid = "sandboxSSOAllow"
@@ -1108,7 +1097,7 @@ data "aws_iam_policy_document" "sandbox_additional" {
     # This allows the sandbox role to update QuickSight groups which are linked to Identity Center
 
     resources = [
-      "arn:aws:sso::${local.environment_management.aws_organizations_root_account_id}:application/ssoins-7535d9af4f41fb26/*" #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+      "arn:aws:sso::${local.environment_management.aws_organizations_root_account_id}:application/ssoins-7535d9af4f41fb26/*" 
     ]
   }
 
@@ -1136,7 +1125,6 @@ resource "aws_iam_policy" "migration" {
   policy   = data.aws_iam_policy_document.migration_additional.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "migration_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_111
@@ -1159,7 +1147,7 @@ data "aws_iam_policy_document" "migration_additional" {
       "ssm-guiconnect:*",
       "sts:DecodeAuthorizationMessage"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"] 
   }
 
   statement {
@@ -1201,7 +1189,7 @@ resource "aws_iam_policy" "instance-access" {
 #   "none"            = s3 put; no secret access;  no ec2 ssm access
 #   "limited"         = s3 put; read-only  secret; ec2 ssm ssh/port-forwarding only
 #   "full"            = s3 put; read-write secret; ec2 ssm full access; ec2 sso local admin
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "instance-access-document" {
   #checkov:skip=CKV_AWS_107
   #checkov:skip=CKV_AWS_108
@@ -1365,7 +1353,7 @@ resource "aws_iam_policy" "instance-management" {
   policy   = data.aws_iam_policy_document.instance-management-document.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "instance-management-document" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -1543,8 +1531,7 @@ resource "aws_iam_policy" "reporting-operations" {
   policy   = data.aws_iam_policy_document.reporting-operations.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
-#trivy:ignore:AVD-AWS-0345: Required for reporting operations access to S3 resources
+
 data "aws_iam_policy_document" "reporting-operations" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_111
@@ -1677,7 +1664,7 @@ data "aws_iam_policy_document" "reporting-operations" {
       "events:PutTargets",
       "events:RemoveTargets"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
 
   statement {
@@ -1708,7 +1695,7 @@ data "aws_iam_policy_document" "reporting-operations" {
 
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "powerbi_user_additional" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_111
@@ -1880,7 +1867,7 @@ resource "aws_iam_policy" "s3_upload_policy" {
   policy   = data.aws_iam_policy_document.s3_upload_policy_document.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "s3_upload_policy_document" {
   statement {
     sid    = "AllowS3Upload"
@@ -2103,7 +2090,7 @@ resource "aws_iam_policy" "workspace_user_admin" {
   policy   = data.aws_iam_policy_document.workspace_user_admin.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "workspace_user_admin" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109
@@ -2221,7 +2208,7 @@ resource "aws_iam_policy" "workspace_admin" {
   policy   = data.aws_iam_policy_document.workspace_admin.json
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "workspace_admin" {
   #checkov:skip=CKV_AWS_108
   #checkov:skip=CKV_AWS_109

@@ -7,7 +7,6 @@ module "core_monitoring" {
 # Route53 monitoring
 
 # SNS topic for Route53 Hosted Zone DDoS monitoring
-# tfsec:ignore:aws-sns-enable-topic-encryption
 resource "aws_sns_topic" "route53_monitoring" {
   #checkov:skip=CKV_AWS_26:"encrypted topics do not work with pagerduty subscription"
   provider = aws.aws-us-east-1
@@ -120,7 +119,6 @@ resource "aws_cloudwatch_metric_alarm" "production_attachment_no_traffic_5_minut
   tags               = local.tags
 }
 
-# tfsec:ignore:aws-sns-enable-topic-encryption
 resource "aws_sns_topic" "tgw_monitoring_production" {
   #checkov:skip=CKV_AWS_26:"encrypted topics do not work with pagerduty subscription"
   name = "tgw_monitoring_production"
@@ -128,9 +126,6 @@ resource "aws_sns_topic" "tgw_monitoring_production" {
   tags = local.tags
 }
 
-# TF sec exclusions
-# - Ignore warnings regarding log groups not encrypted using customer-managed KMS keys - following cost/benefit discussion and longer term plans for logging solution
-#tfsec:ignore:AWS089
 resource "aws_cloudwatch_log_group" "tgw_flowlog_group" {
   #checkov:skip=CKV_AWS_158:Temporarily skip KMS encryption check while logging solution is being
   name              = "tgw-flowlogs"
@@ -185,7 +180,6 @@ resource "aws_cloudwatch_metric_alarm" "firewall-traffic-drop-alarm" {
   }
 }
 
-# tfsec:ignore:aws-sns-enable-topic-encryption as encrypted topics do not work with pagerduty subscription
 resource "aws_sns_topic" "networking_general" {
   #checkov:skip=CKV_AWS_26:"encrypted topics do not work with pagerduty subscription"
   name = "networking_general"

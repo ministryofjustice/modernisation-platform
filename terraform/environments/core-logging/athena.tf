@@ -197,7 +197,7 @@ data "archive_file" "lambda_zip" {
   output_path = "lambda/lambda_function.zip"
 }
 
-#tfsec:ignore:aws-lambda-enable-tracing
+
 
 resource "aws_kms_key" "athena_logging" {
   enable_key_rotation = true
@@ -250,7 +250,7 @@ data "aws_iam_policy_document" "athena_logging" {
   }
 }
 
-# tfsec:ignore:aws-lambda-enable-tracing
+
 resource "aws_lambda_function" "athena_table_update" {
   # checkov:skip=CKV_AWS_50: "X-ray tracing is not required"
   # checkov:skip=CKV_AWS_117: "Lambda is not environment specific"

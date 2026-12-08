@@ -183,8 +183,7 @@ resource "aws_network_acl" "transit-gateway" {
   )
 }
 
-#trivy:ignore:avd-aws-0102
-#trivy:ignore:avd-aws-0105
+
 resource "aws_network_acl_rule" "transit-gateway" {
   #checkov:skip=CKV_AWS_229:NACL rules open as firewall applies controls
   #checkov:skip=CKV_AWS_230:NACL rules open as firewall applies controls
@@ -291,8 +290,7 @@ resource "aws_network_acl" "inspection" {
   )
 }
 
-#trivy:ignore:avd-aws-0102
-#trivy:ignore:avd-aws-0105
+
 resource "aws_network_acl_rule" "inspection" {
   #checkov:skip=CKV_AWS_229:NACL rules open as firewall applies controls
   #checkov:skip=CKV_AWS_230:NACL rules open as firewall applies controls
@@ -405,8 +403,7 @@ resource "aws_network_acl" "public" {
   )
 }
 
-#trivy:ignore:avd-aws-0102
-#trivy:ignore:avd-aws-0105
+
 resource "aws_network_acl_rule" "public" {
   #checkov:skip=CKV_AWS_229:NACL rules open as firewall applies controls
   #checkov:skip=CKV_AWS_230:NACL rules open as firewall applies controls
