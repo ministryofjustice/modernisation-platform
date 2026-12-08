@@ -452,9 +452,9 @@ resource "aws_route53_record" "cwa_acm_validation" {
   records = ["_54d71d558b4c0c85fe8c13a28323d320.wzccmgtwzk.acm-validations.aws."]
 }
 
-# The following CNAME record is added for CWA SAFE DB3 new ACM certificate DNS validation purpose only for aws.prd.legalservices.gov.uk domain.
-resource "aws_route53_record" "cwa_public_acm_validation" {
-  zone_id = aws_route53_zone.application_zones["aws-legalservices"].zone_id
+# The following CNAME record is created for CWA SAFEDB3 new ACM certificate DNS validation purpose only for legalservices.gov.uk domain.
+resource "aws_route53_record" "cwa_aws_prd_public_acm_validation" {
+  zone_id = aws_route53_zone.application_zones["legalservices"].zone_id
   name    = "_266c42899f6b2419e79da04fa93f0e19.aws.prd.legalservices.gov.uk."
   type    = "CNAME"
   ttl     = 300
