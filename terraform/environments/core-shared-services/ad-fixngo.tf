@@ -427,7 +427,6 @@ locals {
       ad-fixngo-azure-noms-root = {
         domain_name = "azure.noms.root"
         target_ips = flatten([
-          module.ad_fixngo_ip_addresses.azure_fixngo_ips.devtest.domain_controllers,
           module.ad_fixngo_ip_addresses.mp_ips.ad_fixngo_azure_domain_controllers,
         ])
         resolver_endpoint_name = "ad-fixngo-non-live-data"
@@ -437,7 +436,6 @@ locals {
       ad-fixngo-azure-hmpp-root = {
         domain_name = "azure.hmpp.root"
         target_ips = flatten([
-          module.ad_fixngo_ip_addresses.azure_fixngo_ips.prod.domain_controllers,
           module.ad_fixngo_ip_addresses.mp_ips.ad_fixngo_hmpp_domain_controllers,
         ])
         resolver_endpoint_name = "ad-fixngo-live-data"
@@ -448,7 +446,6 @@ locals {
       ad-fixngo-infra-int = {
         domain_name = "infra.int"
         target_ips = flatten([
-          module.ad_fixngo_ip_addresses.azure_fixngo_ips.prod.domain_controllers,
           module.ad_fixngo_ip_addresses.mp_ips.ad_fixngo_hmpp_domain_controllers,
         ])
         resolver_endpoint_name = "ad-fixngo-live-data"
@@ -612,7 +609,6 @@ locals {
             to_port   = 5986
             protocol  = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.prod,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-preproduction,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-production,
             ])
@@ -640,7 +636,6 @@ locals {
             port     = 135
             protocol = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.prod,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-preproduction,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-production,
             ])
@@ -649,7 +644,6 @@ locals {
             port     = 139
             protocol = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.prod_domain_controllers,
               module.ad_fixngo_ip_addresses.mp_cidrs.ad_fixngo_hmpp_domain_controllers,
             ])
           }
@@ -657,7 +651,6 @@ locals {
             port     = 445
             protocol = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.prod_domain_controllers,
               module.ad_fixngo_ip_addresses.mp_cidrs.ad_fixngo_hmpp_domain_controllers,
             ])
           }
@@ -683,7 +676,6 @@ locals {
             to_port   = 65535
             protocol  = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.prod,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-preproduction,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-production,
             ])
@@ -877,7 +869,6 @@ locals {
             port     = 135
             protocol = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.devtest,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-development,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-test,
             ])
@@ -886,7 +877,6 @@ locals {
             port     = 139
             protocol = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.devtest_domain_controllers,
               module.ad_fixngo_ip_addresses.mp_cidrs.ad_fixngo_azure_domain_controllers,
             ])
           }
@@ -894,7 +884,6 @@ locals {
             port     = 445
             protocol = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.devtest_domain_controllers,
               module.ad_fixngo_ip_addresses.mp_cidrs.ad_fixngo_azure_domain_controllers,
             ])
           }
@@ -920,7 +909,6 @@ locals {
             to_port   = 65535
             protocol  = "TCP"
             cidr_blocks = flatten([
-              module.ad_fixngo_ip_addresses.azure_fixngo_cidrs.devtest,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-development,
               module.ad_fixngo_ip_addresses.mp_cidr.hmpps-test,
             ])
