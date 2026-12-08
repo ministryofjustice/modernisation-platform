@@ -18,7 +18,7 @@ locals {
   is-preproduction = substr(terraform.workspace, length(local.application_name), length(terraform.workspace)) == "-preproduction"
   is-test          = substr(terraform.workspace, length(local.application_name), length(terraform.workspace)) == "-test"
 
-  core_logging_bucket_arns = jsondecode(data.aws_ssm_parameter.core_logging_bucket_arns.insecure_value)
+  core_logging_bucket_arns = local.is-production ? jsondecode(data.aws_ssm_parameter.core_logging_bucket_arns[0].insecure_value) : null
 
   tags = {
     business-unit = "Platforms"
