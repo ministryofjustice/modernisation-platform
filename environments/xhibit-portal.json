@@ -80,7 +80,7 @@
     "application": "xhibit-portal",
     "business-unit": "HMCTS",
     "infrastructure-support": "xhibitportalsupportteam-gg@justice.gov.uk",
-    "owner": "dom.tomkins@justice.gov.uk",
+    "owner": "xhibitportalsupportteam-gg@justice.gov.uk",
     "critical-national-infrastructure": false
   },
   "github-oidc-team-repositories": [""],
