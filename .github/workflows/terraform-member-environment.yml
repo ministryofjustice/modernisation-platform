@@ -59,13 +59,16 @@ jobs:
         run: |
           git fetch origin main --unshallow
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            CHANGED_DIRECTORIES=$(git diff HEAD origin/main --name-only | awk '{print $1}' | grep ".tf" | grep -a "environments//*" | cut -f1-3 -d"/" | uniq | base64 -w 0 )
-            CHANGED_DIRECTORY_NAMES=$(git diff HEAD origin/main --name-only | awk '{print $1}' | grep ".tf" | grep -a "environments//*" | cut -f3 -d"/" | uniq | jq -R -s -c 'split("\n")[:-1]')
+            CHANGED_FILES=$(git diff HEAD origin/main --name-only)
           else
-            CHANGED_DIRECTORIES=$(git diff HEAD^ HEAD --name-only | awk '{print $1}' | grep ".tf" | grep -a "environments//*" | cut -f1-3 -d"/" | uniq | base64 -w 0)
-            CHANGED_DIRECTORY_NAMES=$(git diff HEAD^ HEAD --name-only | awk '{print $1}' | grep ".tf" | grep -a "environments//*" | cut -f3 -d"/" | uniq | jq -R -s -c 'split("\n")[:-1]')
+            CHANGED_FILES=$(git diff HEAD^ HEAD --name-only)
           fi
-          echo "CHANGED_DIRECTORIES=$CHANGED_DIRECTORIES" >> "$GITHUB_OUTPUT"
+          CHANGED_DIRECTORIES=$(printf '%s\n' "$CHANGED_FILES" | awk -F/ '
+            NF == 4 && $1 == "terraform" && $2 == "environments" && $3 !~ /^core-/ && $4 ~ /\.tf$/ {
+              print $1 "/" $2 "/" $3
+            }' | sort -u)
+          CHANGED_DIRECTORY_NAMES=$(printf '%s\n' "$CHANGED_DIRECTORIES" | jq -R -s -c 'split("\n") | map(select(length > 0) | split("/")[2])')
+          echo "CHANGED_DIRECTORIES=$(printf '%s' "$CHANGED_DIRECTORIES" | base64 -w 0)" >> "$GITHUB_OUTPUT"
           echo "CHANGED_DIRECTORY_NAMES=$CHANGED_DIRECTORY_NAMES" >> "$GITHUB_OUTPUT"
       - name: Display changed directories
         env:
@@ -86,6 +89,7 @@ jobs:
       directory_names: ${{ steps.directories.outputs.CHANGED_DIRECTORY_NAMES }}
 
   terraform-plan-dev-test:
+    if: ${{ needs.find-environments.outputs.directory_names != '[]' }}
     runs-on: ubuntu-latest
     needs: [fetch-secrets, find-environments]
     permissions:
@@ -165,6 +169,7 @@ jobs:
           scripts/terraform-plan.sh "terraform/environments/$APPLICATION"
 
   terraform-plan-preprod-prod:
+    if: ${{ needs.find-environments.outputs.directory_names != '[]' }}
     runs-on: ubuntu-latest
     needs: [fetch-secrets, find-environments]
     permissions:
