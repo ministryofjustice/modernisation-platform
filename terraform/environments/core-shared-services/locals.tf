@@ -45,11 +45,7 @@ locals {
     ]
   }
 
-  core_logging_bucket_arns = local.is-production ? jsondecode(data.aws_ssm_parameter.core_logging_bucket_arns[0].insecure_value) : {
-    "vpc-flow-logs"     = "arn:aws:s3:::placeholder-vpc-flow-logs"
-    "r53-resolver-logs" = "arn:aws:s3:::placeholder-r53-resolver-logs"
-    "generic-logs"      = "arn:aws:s3:::placeholder-generic-logs"
-  }
+  core_logging_bucket_arns = jsondecode(data.aws_ssm_parameter.core_logging_bucket_arns.insecure_value)
 
   tags = {
     business-unit = "Platforms"
