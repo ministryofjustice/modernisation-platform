@@ -49,7 +49,7 @@
   "tags": {
     "application": "performance-hub",
     "business-unit": "HMPPS",
-    "infrastructure-support": "performance-hub@digital.justice.gov.uk",
+    "infrastructure-support": "performance-hub-gg@justice.gov.uk",
     "owner": "hubusers@justice.gov.uk",
     "critical-national-infrastructure": false
   },
