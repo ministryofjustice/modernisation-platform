@@ -18,8 +18,9 @@ module "instance_scheduler" {
   timeout                        = 600
   tracing_mode                   = "Active"
 
-  sns_topic_on_failure = aws_sns_topic.on_failure.arn
-  sns_topic_on_success = aws_sns_topic.on_success.arn
+  # ARNs built from topic names so the module's count is known at plan time
+  sns_topic_on_failure = "arn:aws:sns:eu-west-2:${local.environment_management.account_ids[terraform.workspace]}:${aws_sns_topic.on_failure.name}"
+  sns_topic_on_success = "arn:aws:sns:eu-west-2:${local.environment_management.account_ids[terraform.workspace]}:${aws_sns_topic.on_success.name}"
 
 }
 

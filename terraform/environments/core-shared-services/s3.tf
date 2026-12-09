@@ -1,5 +1,6 @@
 data "aws_kms_alias" "general_hmpps" {
-  name = "alias/general-hmpps"
+  count = local.is-production ? 1 : 0
+  name  = "alias/general-hmpps"
 }
 
 module "s3-bucket" {
@@ -15,7 +16,7 @@ module "s3-bucket" {
   force_destroy       = false
   ownership_controls  = "BucketOwnerEnforced"
   sse_algorithm       = "aws:kms"
-  custom_kms_key      = data.aws_kms_alias.general_hmpps.target_key_arn
+  custom_kms_key      = local.is-production ? data.aws_kms_alias.general_hmpps[0].target_key_arn : null
   lifecycle_rule = [
     {
       id      = "main"

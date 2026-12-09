@@ -986,7 +986,7 @@ locals {
 }
 
 data "aws_ami" "ad_fixngo" {
-  for_each = toset(distinct([for key, value in local.ad_fixngo.aws_instances : value.ami_name]))
+  for_each = toset([for ami_name in distinct([for key, value in local.ad_fixngo.aws_instances : value.ami_name]) : ami_name if local.is-production])
 
   most_recent = true
   owners      = ["self"]
@@ -1072,7 +1072,7 @@ resource "aws_iam_instance_profile" "ad_fixngo" {
 }
 
 resource "aws_instance" "ad_fixngo" {
-  for_each = local.ad_fixngo.aws_instances
+  for_each = { for name, instance in local.ad_fixngo.aws_instances : name => instance if local.is-production }
 
   ami                    = data.aws_ami.ad_fixngo[each.value.ami_name].id
   availability_zone      = each.value.availability_zone
