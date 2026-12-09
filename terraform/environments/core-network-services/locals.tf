@@ -82,8 +82,6 @@ locals {
     if contains(keys(vpn), "github_environment") && vpn.github_environment != ""
   ])
 
-  noms_vpn_attachment_ids = toset([for k in aws_vpn_connection.this : k.transit_gateway_attachment_id if(length(regexall("(?:NOMS)", k.tags.Name)) > 0)])
-
   nec_vpn_attachment_ids = toset([for k in aws_vpn_connection.this : k.transit_gateway_attachment_id if(length(regexall("(?:NEC)", k.tags.Name)) > 0)])
 
   # Overriding Azure BGP: Force traffic to the primary AWS TGW path.
