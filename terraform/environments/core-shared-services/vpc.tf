@@ -105,7 +105,8 @@ resource "aws_vpc_endpoint" "vpc_gateway_endpoints" {
 }
 
 resource "aws_vpc_endpoint_route_table_association" "vpc_gateway_endpoints" {
-  for_each        = local.route_table_to_gateway_endpoint
+  # Route table IDs are unknown at plan time until the VPC exists, so dev/test skip these.
+  for_each        = local.is-production ? local.route_table_to_gateway_endpoint : {}
   route_table_id  = each.key
   vpc_endpoint_id = each.value
 }
