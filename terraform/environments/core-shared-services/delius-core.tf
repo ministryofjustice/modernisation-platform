@@ -327,3 +327,22 @@ module "delius_core_oracle_observer_ecr_repo" {
   # Tags
   tags_common = local.tags
 }
+
+resource "aws_ssm_parameter" "delius_core_account_ids" {
+  name        = "/delius-core/account_ids"
+  description = "Account IDs used when provisioning delius-core AMIs"
+  type        = "SecureString"
+
+  value = jsonencode({
+    for key, value in local.environment_management.account_ids :
+    key => value if contains([
+      "delius-core-development",
+      "delius-core-test",
+      "delius-core-preproduction",
+      "delius-core-production",
+      "delius-core-training-production"
+    ], key)
+  })
+
+  tags = merge(local.tags, { Name = "/delius-core/account_ids" })
+}
