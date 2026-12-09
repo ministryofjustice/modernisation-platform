@@ -326,8 +326,7 @@ jobs:
           workspace="${APPLICATION}-${ENVIRONMENT_NAME}"
           terraform -chdir="terraform/environments/$APPLICATION" workspace select "$workspace"
       - name: Terraform apply
-        # core-shared-services is a production singleton; its development account lacks the TGW, secrets and images it needs.
-        if: env.SKIP == 'false' && !(matrix.application == 'core-shared-services' && matrix.environment == 'development')
+        if: env.SKIP == 'false'
         id: apply
         env:
           APPLICATION: ${{ matrix.application }}
