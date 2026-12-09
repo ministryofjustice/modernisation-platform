@@ -29,7 +29,7 @@ data "aws_iam_policy_document" "instance-scheduler-access" {
       "rds:StopDBInstance",
       "rds:StartDBInstance"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
   # checkov:skip=CKV_AWS_111: "Cannot restrict by KMS alias so leaving open"
   statement {

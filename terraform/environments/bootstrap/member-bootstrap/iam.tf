@@ -266,7 +266,7 @@ data "aws_iam_policy_document" "member-access-compute" {
       "workspaces:*",
       "workspaces-web:*"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
 }
 
@@ -312,7 +312,7 @@ data "aws_iam_policy_document" "member-access-data" {
       "s3:*",
       "schemas:*"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
 }
 
@@ -429,7 +429,7 @@ data "aws_iam_policy_document" "member-access-network" {
       "vpce:*",
       "sagemaker:*"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
   statement {
     effect    = "Allow"
@@ -712,7 +712,7 @@ data "aws_iam_policy_document" "member-access-us-east" {
       "cur:ModifyReportDefinition",
       "cur:DescribeReportDefinitions"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
   statement {
     effect = "Deny"
@@ -949,7 +949,7 @@ data "aws_iam_policy_document" "policy" {
       "ssm:TerminateSession",
       "vpc:DescribeSubnets"
     ]
-    resources = ["*"] 
+    resources = ["*"]
   }
 
   statement {
