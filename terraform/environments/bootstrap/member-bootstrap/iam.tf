@@ -32,7 +32,6 @@ locals {
   wiz_role_enabled = contains(local.wiz_resource_count_allowlist, local.wiz_base_account_name)
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "wiz_resource_count" {
   #checkov:skip=CKV_AWS_356: Needs to access multiple resources
   count = local.wiz_role_enabled ? 1 : 0
@@ -159,7 +158,6 @@ resource "aws_iam_role_policy_attachment" "member_infrastructure_access_sprinkle
 
 
 # Policy 1: Compute, Containers, and Core Services
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "member-access-compute" {
   statement {
     #checkov:skip=CKV_AWS_108
@@ -268,12 +266,11 @@ data "aws_iam_policy_document" "member-access-compute" {
       "workspaces:*",
       "workspaces-web:*"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
 }
 
 # Policy 2: Data and Analytics Services
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "member-access-data" {
   statement {
     #checkov:skip=CKV_AWS_108
@@ -315,13 +312,11 @@ data "aws_iam_policy_document" "member-access-data" {
       "s3:*",
       "schemas:*"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
 }
 
 # Policy 3: Networking, Security, and Additional Services
-#tfsec:ignore:aws-iam-no-policy-wildcards
-#trivy:ignore:AVD-AWS-0345: Required for member account access to S3
 data "aws_iam_policy_document" "member-access-network" {
   statement {
     #checkov:skip=CKV_AWS_108
@@ -434,7 +429,7 @@ data "aws_iam_policy_document" "member-access-network" {
       "vpce:*",
       "sagemaker:*"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
   statement {
     effect    = "Allow"
@@ -693,7 +688,6 @@ module "member-access-us-east-sprinkler" {
 }
 
 # lots of SCA ignores and skips on this one as it is the main role allowing members to build most things in the platform
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "member-access-us-east" {
   statement {
     #checkov:skip=CKV_AWS_108
@@ -718,7 +712,7 @@ data "aws_iam_policy_document" "member-access-us-east" {
       "cur:ModifyReportDefinition",
       "cur:DescribeReportDefinitions"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
   statement {
     effect = "Deny"
@@ -802,7 +796,6 @@ module "github_oidc_role" {
   tags                 = local.tags
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "policy" {
   #checkov:skip=CKV_AWS_289
   #checkov:skip=CKV_AWS_288
@@ -956,7 +949,7 @@ data "aws_iam_policy_document" "policy" {
       "ssm:TerminateSession",
       "vpc:DescribeSubnets"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
 
   statement {
@@ -1014,7 +1007,6 @@ module "member-access-eu-central-sprinkler" {
 }
 
 # lots of SCA ignores and skips on this one as it is the main role allowing members to build most things in the platform
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "member-access-eu-central" {
   statement {
     #checkov:skip=CKV_AWS_108
@@ -1027,7 +1019,7 @@ data "aws_iam_policy_document" "member-access-eu-central" {
     actions = [
       "bedrock:*"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
   statement {
     effect = "Deny"
@@ -1107,7 +1099,6 @@ resource "aws_ssm_parameter" "modernisation_platform_account_id" {
   tags  = local.tags
 }
 
-#trivy:ignore:AVD-AWS-0345: Required for reading/writing Terraform state from S3
 data "aws_iam_policy_document" "oidc_assume_role_member" {
   count = (local.account_data.account-type == "member") ? 1 : 0
   statement {

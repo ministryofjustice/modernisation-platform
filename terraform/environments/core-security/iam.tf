@@ -26,8 +26,6 @@ resource "aws_iam_policy" "vpc_flow_log_publish_policy" {
 
 # Extrapolated from:
 # https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-cwl.html
-# tfsec ignore appropriate as wildcard in line with AWS published guidance
-# tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "vpc_flow_log_publish_policy" {
 
   #checkov:skip=CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints - This is limited to the log actions only"

@@ -74,7 +74,7 @@ resource "aws_network_acl" "live-data-additional" {
   local.tags)
 }
 
-#trivy:ignore:AVD-AWS-0102
+
 resource "aws_network_acl_rule" "allow-vpc" {
   #checkov:skip=CKV_AWS_352:Verified
   for_each       = local.bidirectional_nacl_rules
@@ -86,7 +86,7 @@ resource "aws_network_acl_rule" "allow-vpc" {
   rule_number    = 1000
 }
 
-#trivy:ignore:AVD-AWS-0102
+
 resource "aws_network_acl_rule" "allow-vpc-additional" {
   #checkov:skip=CKV_AWS_352
   for_each       = local.bidirectional_nacl_rules
@@ -101,7 +101,7 @@ resource "aws_network_acl_rule" "allow-vpc-additional" {
 # There's no deny east/west here because a number of VPCs will need to connect in.
 # The DCs will be secured with security groups.
 
-#trivy:ignore:AVD-AWS-0102
+
 resource "aws_network_acl_rule" "allow-10-0-0-0-8" {
   #checkov:skip=CKV_AWS_352
   for_each       = local.bidirectional_nacl_rules
@@ -113,7 +113,7 @@ resource "aws_network_acl_rule" "allow-10-0-0-0-8" {
   rule_number    = 4000
 }
 
-#trivy:ignore:AVD-AWS-0102
+
 resource "aws_network_acl_rule" "allow-172-16-0-0-12" {
   #checkov:skip=CKV_AWS_352
   for_each       = local.bidirectional_nacl_rules
@@ -125,7 +125,7 @@ resource "aws_network_acl_rule" "allow-172-16-0-0-12" {
   rule_number    = 4100
 }
 
-#trivy:ignore:AVD-AWS-0102
+
 resource "aws_network_acl_rule" "allow-192-168-0-0-16" {
   #checkov:skip=CKV_AWS_352
   for_each       = local.bidirectional_nacl_rules
@@ -137,8 +137,7 @@ resource "aws_network_acl_rule" "allow-192-168-0-0-16" {
   rule_number    = 4200
 }
 
-#trivy:ignore:AVD-AWS-0102
-#trivy:ignore:AVD-AWS-0105
+
 resource "aws_network_acl_rule" "high-ports-in-from-internet" {
   cidr_block     = "0.0.0.0/0"
   egress         = false

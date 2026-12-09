@@ -49,7 +49,7 @@ resource "aws_cloudwatch_metric_alarm" "s3_replication_failures" {
   tags = local.tags
 }
 
-# tfsec:ignore:aws-sns-enable-topic-encryption
+
 resource "aws_sns_topic" "s3_replication_failures" {
   # checkov:skip=CKV_AWS_26:"encrypted topics do not work with PagerDuty subscriptions"
   name = "s3-replication-failures"

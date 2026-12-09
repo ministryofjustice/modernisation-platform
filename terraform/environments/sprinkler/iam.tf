@@ -9,7 +9,7 @@ module "github-oidc" {
   tags_prefix                 = ""
 }
 
-#trivy:ignore:AVD-AWS-0345: Required for OIDC role to access Terraform state in S3
+
 data "aws_iam_policy_document" "oidc_deny_specific_actions" {
   # checkov:skip=CKV_AWS_111: "Cannot restrict by KMS alias so leaving open"
   # checkov:skip=CKV_AWS_356: "Cannot restrict by KMS alias so leaving open"
@@ -173,7 +173,6 @@ module "github_actions_environments_dev_test" {
   tags                = local.tags
 }
 
-#trivy:ignore:AVD-AWS-0345: Required for OIDC role to access Terraform state in S3
 data "aws_iam_policy_document" "github_actions_environments_dev_test" {
   # checkov:skip=CKV_AWS_111: "Cannot restrict by KMS alias so leaving open"
   # checkov:skip=CKV_AWS_356: "Cannot restrict by KMS alias so leaving open"

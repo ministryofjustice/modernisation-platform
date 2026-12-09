@@ -4,7 +4,6 @@ data "aws_kms_key" "cloudtrail_key" {
   key_id   = "alias/s3-logging-cloudtrail"
 }
 
-#trivy:ignore:AVD-AWS-0136
 module "baselines" {
   source = "github.com/ministryofjustice/modernisation-platform-terraform-baselines?ref=8d8e55e89b9d1c807c3172c1408b3ef802844b8e" # v10.1.4
   providers = {

@@ -5,10 +5,6 @@ megalinter-reports/
 .terraform
 .terraform.lock.hcl
 *.tfstate*
-.tfsec/
-.tfsec/*
-!terraform/environments/my-application/.tfsec/
-!terraform/environments/my-application/.tfsec/*
 tmp/
 *.tsv
 .vscode/

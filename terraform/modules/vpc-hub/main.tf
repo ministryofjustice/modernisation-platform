@@ -132,7 +132,7 @@ resource "aws_default_security_group" "default" {
 #################
 # TF sec exclusions
 # - Ignore warnings regarding log groups not encrypted using customer-managed KMS keys - following cost/benefit discussion and longer term plans for logging solution
-#trivy:ignore:AVD-AWS-0017
+
 resource "aws_cloudwatch_log_group" "default" {
   #checkov:skip=CKV_AWS_158:Temporarily skip KMS encryption check while logging solution is being updated
   name              = "${var.tags_prefix}-vpc-flow-logs"
@@ -223,8 +223,6 @@ resource "aws_network_acl" "public" {
 }
 
 # Public NACLs rules
-#trivy:ignore:AVD-AWS-0102
-#trivy:ignore:AVD-AWS-0105
 resource "aws_network_acl_rule" "public" {
   # checkov:skip=CKV_AWS_352:Ports need to be open
   #checkov:skip=CKV_AWS_231:Ports 0.0.0.0 needs to be open
@@ -323,8 +321,6 @@ resource "aws_network_acl" "private" {
 }
 
 # Private NACLs rules
-#trivy:ignore:AVD-AWS-0102
-#trivy:ignore:AVD-AWS-0105
 resource "aws_network_acl_rule" "private" {
   #checkov:skip=CKV_AWS_352:Ports need to be open
   #checkov:skip=CKV_AWS_231:Ports 0.0.0.0 needs to be open
@@ -397,8 +393,6 @@ resource "aws_network_acl" "data" {
 }
 
 # Data NACLs rules
-#trivy:ignore:AVD-AWS-0102
-#trivy:ignore:AVD-AWS-0105
 resource "aws_network_acl_rule" "data" {
   #checkov:skip=CKV_AWS_352:Ports need to be open
   #checkov:skip=CKV_AWS_231:Ports 0.0.0.0 needs to be open
@@ -471,8 +465,6 @@ resource "aws_network_acl" "transit-gateway" {
 }
 
 # Transit Gateway NACLs rules
-#trivy:ignore:AVD-AWS-0102
-#trivy:ignore:AVD-AWS-0105
 resource "aws_network_acl_rule" "transit-gateway" {
   # checkov:skip=CKV_AWS_229:Transit Gateway subnet NACL open by design
   # checkov:skip=CKV_AWS_230:Transit Gateway subnet NACL open by design

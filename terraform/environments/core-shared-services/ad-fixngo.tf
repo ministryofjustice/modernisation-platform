@@ -1258,7 +1258,6 @@ locals {
 }
 
 #egress to internet required for https and is controlled elsewhere, e.g. NACL/firewall
-#trivy:ignore:AVD-AWS-0104
 resource "aws_security_group_rule" "ad_fixngo" {
   for_each = local.ad_fixngo_security_group_rules
 
@@ -1300,7 +1299,7 @@ resource "aws_ssm_parameter" "ad_fixngo" {
   })
 }
 
-#trivy:ignore:AVD-AWS-0345: Required for SSM patching module to access S3 buckets
+
 module "ad_fixngo_ssm_patching" {
   #checkov:skip=CKV_TF_1:Module registry does not support commit hashes for versions; this is an internal module so commit hashes are not needed
   source = "github.com/ministryofjustice/modernisation-platform-terraform-ssm-patching.git?ref=v5.1.0"
