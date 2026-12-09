@@ -6,7 +6,7 @@ data "aws_kms_key" "laa_general" {
 
 locals {
 
-  laa_general_kms_arn = local.is-production ? data.aws_kms_key.laa_general[0].arn : ""
+  laa_general_kms_arn = local.is-production ? data.aws_kms_key.laa_general[0].arn : null
 
   laa_account_ids = [
     for member in local.environment.members :
