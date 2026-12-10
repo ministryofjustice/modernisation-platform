@@ -245,7 +245,8 @@ expected :=
       "general": {
         "cidr": "10.26.48.0/21",
         "accounts": [
-          "cdpt-ifs-development"
+          "cdpt-ifs-development",
+          "splink-benchmarking-development"
         ]
       }
     },
