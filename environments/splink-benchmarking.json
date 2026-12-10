@@ -1,0 +1,24 @@
+{
+  "account-type": "member",
+  "environments": [
+    {
+      "name": "development",
+      "access": [
+        {
+          "sso_group_name": "splink_benchmarking",
+          "level": "sandbox"
+        }
+      ]
+    }
+  ],
+  "tags": {
+    "application": "splink-benchmarking",
+    "business-unit": "HQ",
+    "service-area": "Data Linking Hub",
+    "infrastructure-support": "data_linking_team@justice.gov.uk",
+    "owner": "data_linking_team@justice.gov.uk",
+    "slack-channel": "data_linking_team",
+    "critical-national-infrastructure": false
+  },
+  "github-oidc-team-repositories": []
+}

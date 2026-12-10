@@ -48,6 +48,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+      pull-requests: write
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.strategy.outputs.matrix) }}
@@ -66,6 +67,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+      pull-requests: write
     uses: ./.github/workflows/reusable_terraform_components_plan_apply.yml
     with:
       application: "${{ github.workflow }}"
