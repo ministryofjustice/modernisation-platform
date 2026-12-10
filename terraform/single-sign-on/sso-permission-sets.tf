@@ -579,6 +579,25 @@ resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platfo
   }
 }
 
+resource "aws_ssoadmin_permission_set" "modernisation_platform_s3_upload" {
+  provider         = aws.sso-management
+  name             = "modernisation-platform-s3-upload"
+  description      = "Modernisation Platform: S3 artefact uploads"
+  instance_arn     = local.sso_admin_instance_arn
+  session_duration = "PT8H"
+  tags             = {}
+}
+
+resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platform_s3_upload" {
+  provider           = aws.sso-management
+  instance_arn       = local.sso_admin_instance_arn
+  permission_set_arn = aws_ssoadmin_permission_set.modernisation_platform_s3_upload.arn
+  customer_managed_policy_reference {
+    name = "s3_upload_policy"
+    path = "/"
+  }
+}
+
 # Modernisation Platform SSM Session Access role
 resource "aws_ssoadmin_permission_set" "modernisation_platform_ssm_session_access" {
   provider         = aws.sso-management

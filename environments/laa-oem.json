@@ -98,8 +98,8 @@
   "tags": {
     "application": "laa-oem",
     "business-unit": "LAA",
-    "infrastructure-support": "donovan.artz@digital.justice.gov.uk",
-    "owner": "donovan.artz@digital.justice.gov.uk",
+    "infrastructure-support": "ApplicationOperations@justice.gov.uk",
+    "owner": "ApplicationOperations@justice.gov.uk",
     "critical-national-infrastructure": false
   },
   "github-oidc-team-repositories": [""]

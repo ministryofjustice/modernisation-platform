@@ -9,7 +9,7 @@ module "instance-scheduler-access" {
   role_name              = "InstanceSchedulerAccess"
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "instance-scheduler-access" {
   statement {
     #checkov:skip=CKV_AWS_108
@@ -29,7 +29,7 @@ data "aws_iam_policy_document" "instance-scheduler-access" {
       "rds:StopDBInstance",
       "rds:StartDBInstance"
     ]
-    resources = ["*"] #tfsec:ignore:AWS099 tfsec:ignore:AWS097
+    resources = ["*"]
   }
   # checkov:skip=CKV_AWS_111: "Cannot restrict by KMS alias so leaving open"
   statement {

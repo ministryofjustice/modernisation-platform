@@ -153,7 +153,7 @@ As reviewed on 06th October 2026, the [Code Quality workflow](https://github.com
 | TFLint  | Enabled through MegaLinter for Terraform lint checks, with `terraform_unused_declarations` disabled. Not every lint finding is a security vulnerability.              |
 | Checkov | Enabled through MegaLinter for infrastructure-as-code checks, with `CKV_GIT_1`, `CKV_AWS_126`, `CKV2_AWS_38` and `CKV2_AWS_39` excluded.                              |
 | CodeQL  | Runs separately for GitHub Actions, Go, JavaScript/TypeScript and Python. CodeQL does not analyse Terraform; its language list does not describe MegaLinter coverage. |
-| Grype   | Enabled through MegaLinter for dependency vulnerability scanning. Trivy is deliberately excluded from the reusable workflow.                                          |
+| Grype   | Enabled through MegaLinter for dependency vulnerability scanning.                                         |
 
 This workflow runs on pushes to `main`, pull requests targeting `main`, manual dispatch and a schedule at **07:00 UTC, Monday to Friday**. Scheduled runs request full-codebase validation; other runs request changed-file validation.
 

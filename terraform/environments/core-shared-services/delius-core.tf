@@ -215,7 +215,8 @@ module "delius_core_weblogic_ecr_repo" {
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-development"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-test"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-preproduction"]}:role/modernisation-platform-oidc-cicd",
-    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd"
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd",
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-training-production"]}:role/modernisation-platform-oidc-cicd"
   ]
 
   pull_principals = [
@@ -223,10 +224,12 @@ module "delius_core_weblogic_ecr_repo" {
     local.environment_management.account_ids["delius-core-test"],
     local.environment_management.account_ids["delius-core-preproduction"],
     local.environment_management.account_ids["delius-core-production"],
+    local.environment_management.account_ids["delius-core-training-production"],
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-development"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-test"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-preproduction"]}:role/modernisation-platform-oidc-cicd",
-    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd"
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd",
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-training-production"]}:role/modernisation-platform-oidc-cicd"
   ]
 
   # Tags
@@ -242,7 +245,8 @@ module "delius_core_weblogic_eis_ecr_repo" {
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-development"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-test"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-preproduction"]}:role/modernisation-platform-oidc-cicd",
-    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd"
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd",
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-training-production"]}:role/modernisation-platform-oidc-cicd"
   ]
 
   pull_principals = [
@@ -250,10 +254,12 @@ module "delius_core_weblogic_eis_ecr_repo" {
     local.environment_management.account_ids["delius-core-test"],
     local.environment_management.account_ids["delius-core-preproduction"],
     local.environment_management.account_ids["delius-core-production"],
+    local.environment_management.account_ids["delius-core-training-production"],
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-development"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-test"]}:role/modernisation-platform-oidc-cicd",
     "arn:aws:iam::${local.environment_management.account_ids["delius-core-preproduction"]}:role/modernisation-platform-oidc-cicd",
-    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd"
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-production"]}:role/modernisation-platform-oidc-cicd",
+    "arn:aws:iam::${local.environment_management.account_ids["delius-core-training-production"]}:role/modernisation-platform-oidc-cicd"
   ]
 
   # Tags
@@ -274,6 +280,7 @@ module "delius_core_new_tech_pdfgenerator_repo" {
     local.environment_management.account_ids["delius-core-test"],
     local.environment_management.account_ids["delius-core-preproduction"],
     local.environment_management.account_ids["delius-core-production"],
+    local.environment_management.account_ids["delius-core-training-production"],
   ]
 
   tags_common = local.tags
@@ -293,6 +300,7 @@ module "delius_core_new_tech_web_repo" {
     local.environment_management.account_ids["delius-core-test"],
     local.environment_management.account_ids["delius-core-preproduction"],
     local.environment_management.account_ids["delius-core-production"],
+    local.environment_management.account_ids["delius-core-training-production"],
   ]
 
   tags_common = local.tags
@@ -318,4 +326,23 @@ module "delius_core_oracle_observer_ecr_repo" {
 
   # Tags
   tags_common = local.tags
+}
+
+resource "aws_ssm_parameter" "delius_core_account_ids" {
+  name        = "/delius-core/account_ids"
+  description = "Account IDs used when provisioning delius-core AMIs"
+  type        = "SecureString"
+
+  value = jsonencode({
+    for key, value in local.environment_management.account_ids :
+    key => value if contains([
+      "delius-core-development",
+      "delius-core-test",
+      "delius-core-preproduction",
+      "delius-core-production",
+      "delius-core-training-production"
+    ], key)
+  })
+
+  tags = merge(local.tags, { Name = "/delius-core/account_ids" })
 }

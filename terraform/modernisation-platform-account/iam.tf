@@ -1,5 +1,3 @@
-#tfsec:ignore:aws-iam-no-policy-wildcards
-#tfsec:ignore:aws-iam-enforce-mfa
 module "iam" {
   source        = "github.com/ministryofjustice/modernisation-platform-terraform-iam-superadmins?ref=83b376fb80315304f0a09287ff0ec9a358901591" # v3.0.0
   account_alias = "moj-modernisation-platform"
@@ -8,8 +6,6 @@ module "iam" {
 ### Collaborators
 
 # Attach created users to a AWS IAM group, with several policies
-#tfsec:ignore:aws-iam-no-policy-wildcards
-#tfsec:ignore:aws-iam-enforce-mfa
 module "collaborators_group" {
   #checkov:skip=CKV_TF_1:Module registry does not support commit hashes for versions
   #checkov:skip=CKV_TF_2:Module registry does not support tags
@@ -112,7 +108,6 @@ data "aws_iam_policy_document" "collaborator_local_plan" {
   }
 }
 
-#tfsec:ignore:aws-iam-no-user-attached-policies
 module "collaborators" {
   source                 = "../modules/collaborators"
   for_each               = { for user in local.collaborators.users : user.username => user.accounts }
@@ -197,7 +192,6 @@ resource "aws_iam_role_policy_attachment" "modernisation_account_limited_read" {
 }
 
 # OIDC Provider for GitHub Actions Plan
-#trivy:ignore:AVD-AWS-0345: Required for GitHub Actions to access Terraform state in S3
 module "github_actions_plan_role" {
   source              = "github.com/ministryofjustice/modernisation-platform-github-oidc-role?ref=b40748ec162b446f8f8d282f767a85b6501fd192" # v4.0.0
   github_repositories = ["ministryofjustice/modernisation-platform", "ministryofjustice/modernisation-platform-github", "ministryofjustice/modernisation-platform-ami-builds", "ministryofjustice/modernisation-platform-security"]
@@ -257,7 +251,6 @@ data "aws_iam_policy_document" "oidc_assume_plan_role_member" {
 }
 
 # OIDC Provider for GitHub Actions Apply
-#trivy:ignore:AVD-AWS-0345: Required for GitHub Actions to access Terraform state in S3
 module "github_actions_apply_role" {
   source              = "github.com/ministryofjustice/modernisation-platform-github-oidc-role?ref=b40748ec162b446f8f8d282f767a85b6501fd192" # v4.0.0
   github_repositories = ["ministryofjustice/modernisation-platform", "ministryofjustice/modernisation-platform-github", "ministryofjustice/modernisation-platform-ami-builds", "ministryofjustice/modernisation-platform-security"]
@@ -302,7 +295,6 @@ data "aws_iam_policy_document" "apply-oidc-deny-specific-actions" {
 }
 
 # OIDC Provider for GitHub Actions Secrets Reader
-#trivy:ignore:AVD-AWS-0345: 
 module "github_actions_read_secrets_role" {
   source = "github.com/ministryofjustice/modernisation-platform-github-oidc-role?ref=b40748ec162b446f8f8d282f767a85b6501fd192" # v4.0.0
   github_repositories = [
@@ -340,6 +332,7 @@ module "github_actions_read_secrets_role" {
     "ministryofjustice/modernisation-platform-terraform-rds-instance",
     "ministryofjustice/modernisation-platform-terraform-s3-bucket",
     "ministryofjustice/modernisation-platform-terraform-ssm-patching",
+    "ministryofjustice/modernisation-platform-ui",
     "ministryofjustice/moj-terraform-github-periodic-sync"
   ]
   role_name    = "github-actions-read-secrets"
@@ -385,7 +378,7 @@ data "aws_iam_policy_document" "oidc_assume_read_environment_management_role" {
   }
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "sso_customer_managed_policy_engineer" {
   #checkov:skip=CKV_AWS_356: Allows access to multiple unknown resources
   statement {

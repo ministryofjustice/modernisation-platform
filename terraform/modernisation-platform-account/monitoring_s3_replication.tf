@@ -25,7 +25,7 @@ resource "aws_cloudwatch_metric_alarm" "terraform_state_replication_failures" {
   tags = local.tags
 }
 
-# tfsec:ignore:aws-sns-enable-topic-encryption
+
 resource "aws_sns_topic" "terraform_state_replication_failures" {
   # checkov:skip=CKV_AWS_26:"Encrypted topics do not work with PagerDuty subscriptions"
   name = "terraform-state-replication-failures"

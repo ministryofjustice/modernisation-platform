@@ -26,8 +26,6 @@ resource "aws_iam_policy" "vpc_flow_log_publish_policy" {
 
 # Extrapolated from:
 # https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-cwl.html
-# tfsec ignore appropriate as wildcard in line with AWS published guidance
-# tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "vpc_flow_log_publish_policy" {
 
   #checkov:skip=CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints - This is limited to the log actions only"
@@ -94,7 +92,7 @@ resource "aws_iam_role" "dns" {
   )
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 resource "aws_iam_role_policy" "dns" {
   name = "modify-dns-records"
   role = aws_iam_role.dns.id
@@ -159,7 +157,7 @@ resource "aws_iam_role" "read_logs" {
   )
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 resource "aws_iam_role_policy" "read_dns" {
   # checkov:skip=CKV_AWS_355: "the policy is secured with the condition"
   name = "ReadDNSRecords"
@@ -206,7 +204,7 @@ resource "aws_iam_role_policy" "read_dns" {
 }
 
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 resource "aws_iam_role_policy" "read_firewall" {
   # checkov:skip=CKV_AWS_355: "the policy is secured with the condition"
   name = "ReadFirewallRecords"

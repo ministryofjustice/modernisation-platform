@@ -64,7 +64,7 @@ resource "aws_iam_role" "circleci_iam_role" {
   })
 }
 
-#tfsec:ignore:aws-iam-no-policy-wildcards
+
 data "aws_iam_policy_document" "circleci_iam_policy" {
   #checkov:skip=CKV_AWS_356:
   #checkov:skip=CKV_AWS_108: 
@@ -333,6 +333,12 @@ data "aws_iam_policy_document" "circleci_iam_policy" {
       "scheduler:UntagResource",
       "cloudwatch:DeleteAlarms",
       "cloudwatch:PutMetricAlarm",
+      "cloudwatch:DescribeAlarms",
+      "cloudwatch:PutMetricAlarm",
+      "cloudwatch:DeleteAlarms",
+      "cloudwatch:ListTagsForResource",
+      "cloudwatch:TagResource",
+      "cloudwatch:UntagResource",
       "lakeformation:RevokePermissions"
     ]
     resources = ["*"]

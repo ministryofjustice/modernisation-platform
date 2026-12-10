@@ -55,13 +55,6 @@
     "destination_port": "$DOMAIN_CONTROLLER_UDP",
     "protocol": "UDP"
   },
-  "azure_prod_to_mp_ad_azure_rdlic_TCP": {
-    "action": "PASS",
-    "source_ip": "$AZURE_PROD",
-    "destination_ip": "$AD_HMPP_RD_LICENSING",
-    "destination_port": "$RD_LICENSING_TCP",
-    "protocol": "TCP"
-  },
   "mojo_to_mp_core_shared_services_additional_smb_TCP": {
     "action": "PASS",
     "source_ip": "${mojo-end-user-devices}",
