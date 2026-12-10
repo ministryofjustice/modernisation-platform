@@ -1,16 +1,14 @@
 {
   "account-type": "member",
-  "codeowners": "n/a, splink_benchmarking",
   "environments": [
     {
       "name": "development",
       "access": [
         {
-          "sso_group_name": "https://github.com/orgs/ministryofjustice/teams/splink_benchmarking/",
+          "sso_group_name": "splink_benchmarking",
           "level": "sandbox"
         }
-      ],
-      "nuke": ""
+      ]
     }
   ],
   "tags": {
