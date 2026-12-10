@@ -104,6 +104,7 @@
 /terraform/environments/core-shared-services/prison-retail.tf @ministryofjustice/csr-application-support @ministryofjustice/hosting-migrations @ministryofjustice/modernisation-platform-audit @ministryofjustice/studio-webops 
 /terraform/environments/core-shared-services/property-cafm-data-migration.tf @ministryofjustice/modernisation-platform-audit @ministryofjustice/property-datahub 
 /terraform/environments/core-shared-services/refer-monitor.tf @ministryofjustice/hmpps-interventions-dashboard-access @ministryofjustice/hmpps-interventions-dev 
+/terraform/environments/core-shared-services/splink-benchmarking.tf @ministryofjustice/splink_benchmarking 
 /terraform/environments/core-shared-services/sprinkler.tf @ministryofjustice/modernisation-platform @ministryofjustice/octo-cyber 
 /terraform/environments/core-shared-services/testing.tf @ministryofjustice/modernisation-platform @ministryofjustice/octo-cyber 
 /terraform/environments/core-shared-services/tipstaff.tf @ministryofjustice/dts-legacy @ministryofjustice/modernisation-platform-audit 
