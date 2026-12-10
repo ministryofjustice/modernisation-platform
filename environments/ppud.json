@@ -48,7 +48,7 @@
     "application": "ppud",
     "business-unit": "HMPPS",
     "infrastructure-support": "PPUDnotification@justice.gov.uk",
-    "owner": "Deepee.Mann-Basra1@justice.gov.uk",
+    "owner": "PPUDnotification@justice.gov.uk",
     "critical-national-infrastructure": false
   },
   "github-oidc-team-repositories": [""],
