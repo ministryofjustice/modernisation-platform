@@ -37,6 +37,15 @@
       ]
     },
     {
+      "name": "preproduction",
+      "access": [
+        {
+          "sso_group_name": "integration-hub",
+          "level": "developer"
+        }
+      ]
+    },
+    {
       "name": "production",
       "access": [
         {
