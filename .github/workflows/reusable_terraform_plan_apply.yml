@@ -20,7 +20,7 @@ name: terraform plan apply
         type: string
         required: false
         description: "The terraform version to use"
-        default: "~1"
+        default: "1.17.3"
       workflow_id:   # This is the unique ID of the calling workflow
         description: 'Unique ID for the calling workflow'
         required: false
