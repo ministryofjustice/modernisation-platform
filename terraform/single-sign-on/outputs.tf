@@ -106,6 +106,6 @@ output "em_reconciliation_approver_permission_set_arn" {
 }
 
 
-output "qa_s3_access" {
-  value = aws_ssoadmin_permission_set.modernisation_platform_qa_s3_access.arn
+output "s3_data_access" {
+  value = aws_ssoadmin_permission_set.modernisation_platform_s3_data_access.arn
 }

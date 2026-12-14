@@ -598,21 +598,21 @@ resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platfo
   }
 }
 
-resource "aws_ssoadmin_permission_set" "modernisation_platform_qa_s3_access" {
+resource "aws_ssoadmin_permission_set" "modernisation_platform_s3_data_access" {
   provider         = aws.sso-management
-  name             = "mp-qa-s3-access"
-  description      = "Modernisation Platform: QA S3 access"
+  name             = "mp-s3-data-access"
+  description      = "Modernisation Platform: S3 uploads, downloads, listing, tagging and deletion with KMS access"
   instance_arn     = local.sso_admin_instance_arn
   session_duration = "PT8H"
   tags             = {}
 }
 
-resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platform_qa_s3_access" {
+resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platform_s3_data_access" {
   provider           = aws.sso-management
   instance_arn       = local.sso_admin_instance_arn
-  permission_set_arn = aws_ssoadmin_permission_set.modernisation_platform_qa_s3_access.arn
+  permission_set_arn = aws_ssoadmin_permission_set.modernisation_platform_s3_data_access.arn
   customer_managed_policy_reference {
-    name = "qa_s3_access_policy"
+    name = "s3_data_access_policy"
     path = "/"
   }
 }

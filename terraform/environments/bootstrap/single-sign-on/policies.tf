@@ -2359,17 +2359,17 @@ data "aws_iam_policy_document" "workspace_admin" {
   }
 }
 
-# Dedicated QA access to S3 buckets and KMS keys in the target account.
-resource "aws_iam_policy" "qa_s3_access_policy" {
+# Access to S3 buckets and KMS keys in the target account.
+resource "aws_iam_policy" "s3_data_access_policy" {
   provider = aws.workspace
-  name     = "qa_s3_access_policy"
+  name     = "s3_data_access_policy"
   path     = "/"
-  policy   = data.aws_iam_policy_document.qa_s3_access_policy_document.json
+  policy   = data.aws_iam_policy_document.s3_data_access_policy_document.json
 }
 
-data "aws_iam_policy_document" "qa_s3_access_policy_document" {
+data "aws_iam_policy_document" "s3_data_access_policy_document" {
   statement {
-    sid    = "AllowQAS3BucketAccess"
+    sid    = "AllowS3BucketAccess"
     effect = "Allow"
     actions = [
       "s3:ListBucket",
@@ -2386,7 +2386,7 @@ data "aws_iam_policy_document" "qa_s3_access_policy_document" {
   }
 
   statement {
-    sid    = "AllowQAS3ObjectAccess"
+    sid    = "AllowS3ObjectAccess"
     effect = "Allow"
     actions = [
       "s3:GetObject",
@@ -2405,7 +2405,7 @@ data "aws_iam_policy_document" "qa_s3_access_policy_document" {
   }
 
   statement {
-    sid    = "AllowQAS3KmsAccess"
+    sid    = "AllowS3KmsAccess"
     effect = "Allow"
     actions = [
       "kms:Encrypt",
@@ -2420,7 +2420,7 @@ data "aws_iam_policy_document" "qa_s3_access_policy_document" {
   statement {
     #checkov:skip=CKV_AWS_111 ListAliases only supports a wildcard
     #checkov:skip=CKV_AWS_356 ListAliases only supports a wildcard
-    sid       = "AllowQAListKmsAliases"
+    sid       = "AllowListKmsAliases"
     effect    = "Allow"
     actions   = ["kms:ListAliases"]
     resources = ["*"]
