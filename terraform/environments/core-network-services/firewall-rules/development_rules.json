@@ -782,5 +782,19 @@
     "destination_ip": "${laa-development}",
     "destination_port": "$AZURE_VIRTUAL_DESKTOP_TCP",
     "protocol": "TCP"
+  },
+  "platforms_development_to_hmpps_development_oracledb": {
+    "action": "PASS",
+    "source_ip": "${platforms-development}",
+    "destination_ip": "${hmpps-development}",
+    "destination_port": "1521",
+    "protocol": "TCP"
+  },
+  "hmpps_development_to_platforms_development_oracledb": {
+    "action": "PASS",
+    "source_ip": "${hmpps-development}",
+    "destination_ip": "${platforms-development}",
+    "destination_port": "1521",
+    "protocol": "TCP"
   }
 }
