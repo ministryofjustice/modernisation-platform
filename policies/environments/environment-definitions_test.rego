@@ -43,7 +43,7 @@ test_business_units_character if {
 }
 
 test_unexpected_access if {
-  deny["`example.json` uses an unexpected access level: got `incorrect-access`, expected one of: administrator, analytics-engineer, data-engineer, data-scientist, developer, em-reconciliation-approver, instance-access, instance-management, migration, mwaa-user, platform-engineer-admin, read-only, s3-upload, secrets-manager-editor, reporting-operations, sandbox, security-audit, ssm-session-access, view-only, powerbi-user, fleet-manager, quicksight-admin, workspace-user-admin, workspace-admin"] with input as { "filename": "example.json", "environments": [{"access": [{"level": "incorrect-access"}]}]}
+  deny["`example.json` uses an unexpected access level: got `incorrect-access`, expected one of: administrator, analytics-engineer, data-engineer, data-scientist, developer, em-reconciliation-approver, instance-access, instance-management, migration, mwaa-user, platform-engineer-admin, read-only, s3-upload, qa-s3-access, secrets-manager-editor, reporting-operations, sandbox, security-audit, ssm-session-access, view-only, powerbi-user, fleet-manager, quicksight-admin, workspace-user-admin, workspace-admin"] with input as { "filename": "example.json", "environments": [{"access": [{"level": "incorrect-access"}]}]}
 }
 
 test_unexpected_access_assignment if {
@@ -138,4 +138,9 @@ test_critical_national_infrastructure_invalid if {
     count(deny_result) > 0
     deny_message := sprintf("`%v` has invalid `critical-national-infrastructure` value: got `%v`, expected a boolean (true or false)", [test_input.filename, test_input.tags["critical-national-infrastructure"]])
     deny_message in deny_result
+}
+
+
+test_qa_s3_access_allowed if {
+  "qa-s3-access" in allowed_access
 }

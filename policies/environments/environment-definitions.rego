@@ -29,6 +29,7 @@ allowed_access := [
   "platform-engineer-admin",
   "read-only",
   "s3-upload",
+  "qa-s3-access",
   "secrets-manager-editor",
   "reporting-operations",
   "sandbox",

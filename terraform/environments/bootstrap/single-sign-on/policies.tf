@@ -2358,3 +2358,71 @@ data "aws_iam_policy_document" "workspace_admin" {
     ]
   }
 }
+
+# Dedicated QA access to S3 buckets and KMS keys in the target account.
+resource "aws_iam_policy" "qa_s3_access_policy" {
+  provider = aws.workspace
+  name     = "qa_s3_access_policy"
+  path     = "/"
+  policy   = data.aws_iam_policy_document.qa_s3_access_policy_document.json
+}
+
+data "aws_iam_policy_document" "qa_s3_access_policy_document" {
+  statement {
+    sid    = "AllowQAS3BucketAccess"
+    effect = "Allow"
+    actions = [
+      "s3:ListBucket",
+      "s3:ListBucketVersions",
+      "s3:GetBucketOwnershipControls"
+    ]
+    resources = ["arn:aws:s3:::*"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:ResourceAccount"
+      values   = [local.environment_management.account_ids[terraform.workspace]]
+    }
+  }
+
+  statement {
+    sid    = "AllowQAS3ObjectAccess"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject",
+      "s3:GetObjectTagging",
+      "s3:PutObjectTagging"
+    ]
+    resources = ["arn:aws:s3:::*/*"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:ResourceAccount"
+      values   = [local.environment_management.account_ids[terraform.workspace]]
+    }
+  }
+
+  statement {
+    sid    = "AllowQAS3KmsAccess"
+    effect = "Allow"
+    actions = [
+      "kms:Encrypt",
+      "kms:Decrypt",
+      "kms:ReEncrypt*",
+      "kms:GenerateDataKey*",
+      "kms:DescribeKey"
+    ]
+    resources = ["arn:aws:kms:*:${local.environment_management.account_ids[terraform.workspace]}:key/*"]
+  }
+
+  statement {
+    #checkov:skip=CKV_AWS_111 ListAliases only supports a wildcard
+    #checkov:skip=CKV_AWS_356 ListAliases only supports a wildcard
+    sid       = "AllowQAListKmsAliases"
+    effect    = "Allow"
+    actions   = ["kms:ListAliases"]
+    resources = ["*"]
+  }
+}
