@@ -313,7 +313,9 @@ run "reviewed_default_services_create_one_endpoint_each" {
   plan_options {
     target = [
       aws_vpc_endpoint.grafana_ingest,
-      aws_route53_zone.grafana_ingest,
+      aws_security_group_rule.grafana_ingest_ingress,
+      aws_route53_record.grafana_ingest,
+      aws_route53profiles_resource_association.grafana_ingest,
     ]
   }
 
@@ -332,17 +334,41 @@ run "reviewed_default_services_create_one_endpoint_each" {
     values = { availability_zones = ["eu-west-2b", "eu-west-2c"] }
   }
 
+  override_data {
+    target = data.aws_vpc_endpoint_service.grafana_ingest["vpce-svc-08efb705675fda8d6"]
+    values = { availability_zones = ["eu-west-2b", "eu-west-2c"] }
+  }
+
   assert {
     condition = (
       toset(keys(aws_vpc_endpoint.grafana_ingest)) == toset([
         "vpce-svc-09c787111642a86a8", "vpce-svc-03ae8f3469a0d6609", "vpce-svc-04ca44bd97565e152",
+        "vpce-svc-08efb705675fda8d6",
       ]) &&
       local.grafana_ingest_services["vpce-svc-09c787111642a86a8"].private_dns == "mimir-prod-55-cortex-gw.eu-west-2.vpce.grafana.net" &&
       local.grafana_ingest_services["vpce-svc-03ae8f3469a0d6609"].private_dns == "loki-prod-035-cortex-gw.eu-west-2.vpce.grafana.net" &&
       local.grafana_ingest_services["vpce-svc-04ca44bd97565e152"].private_dns == "tempo-prod-25-cortex-gw.eu-west-2.vpce.grafana.net" &&
       alltrue([for service in values(local.grafana_ingest_services) : service.stacks == tolist(["mojobservabilitydevelopment", "mojobservabilityproduction"])])
     )
-    error_message = "The reviewed metrics, logs and traces services must each get one endpoint."
+    error_message = "The reviewed metrics, logs, traces and OTLP services must each get one endpoint shared by both stacks."
+  }
+
+  assert {
+    condition = (
+      aws_vpc_endpoint.grafana_ingest["vpce-svc-08efb705675fda8d6"].service_name == "com.amazonaws.vpce.eu-west-2.vpce-svc-08efb705675fda8d6" &&
+      aws_vpc_endpoint.grafana_ingest["vpce-svc-08efb705675fda8d6"].subnet_ids == toset(["subnet-00000000000000002", "subnet-00000000000000003"]) &&
+      !aws_vpc_endpoint.grafana_ingest["vpce-svc-08efb705675fda8d6"].private_dns_enabled &&
+      aws_security_group_rule.grafana_ingest_ingress["vpce-svc-08efb705675fda8d6"].protocol == "tcp" &&
+      aws_security_group_rule.grafana_ingest_ingress["vpce-svc-08efb705675fda8d6"].from_port == 443 &&
+      aws_security_group_rule.grafana_ingest_ingress["vpce-svc-08efb705675fda8d6"].to_port == 443 &&
+      toset(aws_security_group_rule.grafana_ingest_ingress["vpce-svc-08efb705675fda8d6"].cidr_blocks) == toset(flatten(values(local.grafana_pdc_consumer_cidrs))) &&
+      aws_route53_zone.grafana_ingest["vpce-svc-08efb705675fda8d6"].name == "prod-gb-south-1-otlp-gateway.eu-west-2.vpce.grafana.net" &&
+      aws_route53_record.grafana_ingest["vpce-svc-08efb705675fda8d6"].name == aws_route53_zone.grafana_ingest["vpce-svc-08efb705675fda8d6"].name &&
+      one(aws_route53_record.grafana_ingest["vpce-svc-08efb705675fda8d6"].alias).name == aws_vpc_endpoint.grafana_ingest["vpce-svc-08efb705675fda8d6"].dns_entry[0].dns_name &&
+      aws_route53profiles_resource_association.grafana_ingest["vpce-svc-08efb705675fda8d6"].resource_arn == aws_route53_zone.grafana_ingest["vpce-svc-08efb705675fda8d6"].arn &&
+      aws_route53profiles_resource_association.grafana_ingest["vpce-svc-08efb705675fda8d6"].profile_id == aws_route53profiles_profile.centralised_endpoint_dns_profile.id
+    )
+    error_message = "The distinct OTLP gateway must cover both exposed AZs, admit CP3 on TCP 443 and share its private DNS through the Profile."
   }
 }
 

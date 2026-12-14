@@ -49,9 +49,9 @@ variable "grafana_ingest_cells" {
   # endpoints are de-duplicated by service name across groups.
   #
   # Both stacks (mojobservabilitydevelopment 1907843 and
-  # mojobservabilityproduction 1907875) use the same metrics, logs and traces
+  # mojobservabilityproduction 1907875) use the same metrics, logs, traces and OTLP
   # services. A stack with different values needs its own group.
-  # OTLP, profiles, Fleet Management and Graphite have no reviewed values yet.
+  # Profiles, Fleet Management and Graphite have no reviewed values yet.
   default = {
     prod-gb-south-1 = {
       stacks = ["mojobservabilitydevelopment", "mojobservabilityproduction"]
@@ -70,6 +70,11 @@ variable "grafana_ingest_cells" {
         traces = {
           service_name = "com.amazonaws.vpce.eu-west-2.vpce-svc-04ca44bd97565e152"
           private_dns  = "tempo-prod-25-cortex-gw.eu-west-2.vpce.grafana.net"
+        }
+        # OTLP/HTTP only over HTTPS on TCP 443; AZ IDs euw2-az2, euw2-az3.
+        otlp = {
+          service_name = "com.amazonaws.vpce.eu-west-2.vpce-svc-08efb705675fda8d6"
+          private_dns  = "prod-gb-south-1-otlp-gateway.eu-west-2.vpce.grafana.net"
         }
       }
     }
