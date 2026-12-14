@@ -1,7 +1,7 @@
 ---
 owner_slack: "#modernisation-platform"
 title: Centralised VPC Endpoints
-last_reviewed_on: 2026-11-25
+last_reviewed_on: 2026-12-14
 review_in: 6 months
 ---
 
@@ -72,6 +72,22 @@ Before deployment, review the `core-network-services-production` AWS plan for ad
 After an approved deployment, verify all four private names resolve to hub endpoint IPs from live and non-live consumer VPCs, check TCP 443 to the API and TCP 22 to the gateway, and confirm PDC agent connectivity. For un-SNATed pods, verify both secondary CIDR propagation into the hub TGW table and consumer-side routes/NACLs. Check that unsupported ports and non-CP3 sources cannot connect. Local Terraform checks cannot prove these AWS/DNS/network behaviours.
 
 Rollback should remove only the Grafana Profile associations, zones, endpoints and dedicated security resources after agents have been disabled or given an approved alternative path. Do not disassociate the shared Profile or remove the existing AWS endpoints, routes or RAM shares.
+
+### Grafana Cloud ingest
+
+`vpc-endpoints-grafana-ingest.tf` lets CP3 collectors, such as Grafana Alloy installed with the `k8s-monitoring` Helm chart, send telemetry to Grafana Cloud privately through the hub in the same way as PDC. It supports the Grafana Cloud services that offer AWS PrivateLink: metrics (Mimir), logs (Loki), traces (Tempo), OTLP, profiles (Pyroscope) and Fleet Management. Graphite is accepted as a service key but is not planned, so it is not configured and creates no endpoint.
+
+Service names and private DNS names belong to the Grafana cell and backend cluster, not the stack. Only services listed in the `grafana_ingest_cells` variable default in that file get an endpoint. It currently holds the reviewed `metrics` (Mimir), `logs` (Loki), `traces` (Tempo) and `otlp` gateway services shared by the `mojobservabilitydevelopment` and `mojobservabilityproduction` stacks. These are four distinct services; profiles and Fleet Management are still to be added for both stacks. Take their values from grafana.com (stack, **Details** on each service tile, then the section "Send … using AWS PrivateLink") or from the `grafana_cloud_stack` attributes `<service>_private_connectivity_info_service_name` and `_private_dns`; never guess them. When another stack uses the same values, add it to `stacks`; otherwise add another entry.
+
+The OTLP gateway private name is `prod-gb-south-1-otlp-gateway.eu-west-2.vpce.grafana.net`. It supports **OTLP/HTTP over HTTPS on TCP 443 only**, not OTLP/gRPC. Its distinct endpoint does not replace the metrics, logs or traces endpoints.
+
+Endpoints, security groups, zones and Profile associations are de-duplicated by the real service name. Stacks in the same cell, or ingest protocols that Grafana serves from the same service, share one endpoint; a distinct service name gets its own. Terraform validates that service names look like `com.amazonaws.vpce.eu-west-2.vpce-svc-<id>`, that private DNS names end in `.eu-west-2.vpce.grafana.net` so public Grafana names are never overridden, and that each service name maps to exactly one private DNS name.
+
+Each endpoint has its own security group allowing TCP 443 only, from the same twelve CP3 consumer accounts' primary and pod CIDRs as PDC, with the same consumer-account check. Terraform needs no new NACL rules: the PDC rules already allow inbound TCP 443 and ephemeral replies for the pod CIDR aggregates, and the plan fails if those rules are removed.
+
+Grafana requires an endpoint subnet in every AZ that a service exposes. AZs are discovered with the hub account's provider and the plan fails, naming the missing AZs, if the hub has no private subnet in any of them. Collectors must use the private DNS name, never the zonal endpoint names. DNS follows the PDC pattern: endpoint-managed private DNS is disabled, and each private name has a hub-VPC private hosted zone, an apex A alias to the endpoint and an association to the shared Profile.
+
+The four reviewed services expose AZ IDs `euw2-az2` and `euw2-az3`; AZ IDs map to different AZ names in each account, so the plan's AZ check against the hub account is what confirms coverage. Before activation, review the `core-network-services-production` plan for additive resources only, confirm the hub account can see each service and whether acceptance is required, and check quotas. The hub has 35 interface endpoints; the four reviewed services take it to 39, and six distinct ingest services would take it to 41, against the default quota of 50. AZ-hour and data-processing charges apply to each endpoint. After deployment, verify each private name resolves to hub endpoint IPs from live and non-live consumer VPCs and that TCP 443 connects. Configuring Alloy to use the private names, write tokens and the OP-side outputs are separate work.
 
 ## Using endpoints in a standard account
 
