@@ -75,8 +75,8 @@
     "application": "developer-experience",
     "business-unit": "Platforms",
     "service-area": "Hosting",
-    "infrastructure-support": "developerexperienceteam@justice.gov.uk",
-    "owner": "HQ",
+    "infrastructure-support": "modernisation-platform@digital.justice.gov.uk",
+    "owner": "modernisation-platform@digital.justice.gov.uk",
     "slack-channel": "developer-experience-team",
     "critical-national-infrastructure": false
   },
