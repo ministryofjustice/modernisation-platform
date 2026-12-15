@@ -157,6 +157,13 @@ permission set and publish its ARN, then apply
 For a new access level, add its permission set, output, and account-assignment
 filter as well as adding it to the allowed access list.
 
+### s3-data-access
+
+Created for teams with users who need to manage S3 objects and use KMS encryption in the assigned account.
+
+- Upload, download, list, tag and delete objects in S3 buckets owned by the account.
+- Encrypt and decrypt objects using KMS keys in the account, subject to key policies.
+
 ### platform-engineer-admin
 
 This role is intended for platform teams whose services are hosted on the Modernisation Platform. It is currently used by teams such as Application Processing and the Emergency Containment Platform. In the future other platforms such as Cloud Platform may also make use of this role. As additional platforms migrate to or are hosted on the Modernisation Platform, this role can be assigned to them, with permissions adjusted as needed to suit their specific requirements.
