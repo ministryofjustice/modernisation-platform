@@ -1498,7 +1498,7 @@ resource "aws_ssm_maintenance_window_task" "ad_fixngo_patch" {
 resource "aws_ssm_patch_baseline" "ad_fixngo" {
   for_each = local.ad_fixngo.ssm_patch_groups
 
-  approved_patches = each.value.approved_patches
+  approved_patches = each.value.patch_baseline_approved_patches
   description      = each.value.patch_baseline_description
   name             = each.value.patch_baseline_name
   operating_system = "WINDOWS"
