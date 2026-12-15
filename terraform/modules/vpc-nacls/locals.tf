@@ -355,7 +355,7 @@ locals {
       rule_number = 2020
     }
   }
-  apply_platform_dms_oracle_rules = var.vpc_name == "platforms-development"
+  apply_platform_dms_oracle_rules    = var.vpc_name == "platforms-development"
   platform_dms_oracle_rules_to_apply = local.apply_platform_dms_oracle_rules ? local.platform_dms_oracle_acl_rules : {}
 
 }
