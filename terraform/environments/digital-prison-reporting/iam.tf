@@ -351,12 +351,7 @@ resource "aws_iam_policy" "circleci_iam_policy" {
   policy      = data.aws_iam_policy_document.circleci_iam_policy.json
 }
 
-# -----------------------------------------------------------------------------
-# GitHub Actions OIDC role (hmpps-reporting-workflows backend CI)
-# Same permissions as circleci_iam_role; separate trust for GitHub OIDC.
-# Provider already exists in member accounts via bootstrap github-actions-plan.
-# Consumers: configure-aws-oidc (default role-name github_actions_iam_role).
-# -----------------------------------------------------------------------------
+# GitHub Actions OIDC role for backend CI (hmpps-reporting-workflows).
 
 locals {
   github_actions_backend_repos = [
