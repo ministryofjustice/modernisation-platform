@@ -308,6 +308,7 @@ module "github_actions_read_secrets_role" {
     "ministryofjustice/modernisation-platform-github",
     "ministryofjustice/modernisation-platform-github-oidc-provider",
     "ministryofjustice/modernisation-platform-github-oidc-role",
+    "ministryofjustice/modernisation-platform-hosting-front-door",
     "ministryofjustice/modernisation-platform-instance-scheduler",
     "ministryofjustice/modernisation-platform-security",
     "ministryofjustice/modernisation-platform-terraform-aws-chatbot",
