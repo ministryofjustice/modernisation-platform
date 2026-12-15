@@ -598,6 +598,25 @@ resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platfo
   }
 }
 
+resource "aws_ssoadmin_permission_set" "modernisation_platform_s3_data_access" {
+  provider         = aws.sso-management
+  name             = "mp-s3-data-access"
+  description      = "Modernisation Platform: S3 uploads, downloads, listing, tagging and deletion with KMS access"
+  instance_arn     = local.sso_admin_instance_arn
+  session_duration = "PT8H"
+  tags             = {}
+}
+
+resource "aws_ssoadmin_customer_managed_policy_attachment" "modernisation_platform_s3_data_access" {
+  provider           = aws.sso-management
+  instance_arn       = local.sso_admin_instance_arn
+  permission_set_arn = aws_ssoadmin_permission_set.modernisation_platform_s3_data_access.arn
+  customer_managed_policy_reference {
+    name = "s3_data_access_policy"
+    path = "/"
+  }
+}
+
 # Modernisation Platform SSM Session Access role
 resource "aws_ssoadmin_permission_set" "modernisation_platform_ssm_session_access" {
   provider         = aws.sso-management
