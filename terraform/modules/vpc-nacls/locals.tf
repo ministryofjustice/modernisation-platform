@@ -306,7 +306,7 @@ locals {
   apply_platforms_ssh_rules = contains(local.platforms_vpc_keys, var.vpc_name)
 
   platforms_ssh_rules_to_apply = local.apply_platforms_ssh_rules ? local.platforms_ssh_acl_rules : {}
-  
+
   # Custom NACL Rules for Sandbox DMS Oracle access 
   sandbox_dms_oracle_acl_rules = {
     sandbox_dms_oracle_ingress = {
@@ -330,7 +330,7 @@ locals {
     }
   }
 
-  apply_sandbox_dms_oracle_rules = var.vpc_name == "hmpps-development"
+  apply_sandbox_dms_oracle_rules    = var.vpc_name == "hmpps-development"
   sandbox_dms_oracle_rules_to_apply = local.apply_sandbox_dms_oracle_rules ? local.sandbox_dms_oracle_acl_rules : {}
 
   # Custom NACL Rules for Platform Development DMS Oracle Access 
