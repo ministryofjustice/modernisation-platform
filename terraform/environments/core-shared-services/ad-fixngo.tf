@@ -1011,6 +1011,12 @@ locals {
         ]
       }
     }
+
+    tags = merge(local.tags, {
+      environment-name       = terraform.workspace
+      infrastructure-support = "DSO:digital-studio-operations-team@digital.justice.gov.uk"
+      source-code            = "https://github.com/ministryofjustice/modernisation-platform"
+    })
   }
 
   # jiggery-pokery to get map of all policy attachments from ec2_iam_roles
