@@ -32,8 +32,8 @@
   "tags": {
     "application": "LAA-CIS",
     "business-unit": "LAA",
-    "infrastructure-support": "liam.rundle@justice.gov.uk",
-    "owner": "liam.rundle@justice.gov.uk",
+    "infrastructure-support": "modernisation-platform@digital.justice.gov.uk",
+    "owner": "modernisation-platform@digital.justice.gov.uk",
     "critical-national-infrastructure": false
   },
   "github-oidc-team-repositories": ["ministryofjustice/cis-modernisation"],

@@ -46,7 +46,7 @@ locals {
           domain-name   = "azure.hmpp.root"
           description   = "domain controller for FixNGo azure.hmpp.root domain"
           os-type       = "Windows"
-          patch-manager = "second-thurs"
+          "Patch Group" = "ad-fixngo-prod-1"
         }
       }
       ad-hmpp-dc-b = {
@@ -63,7 +63,7 @@ locals {
           domain-name   = "azure.hmpp.root"
           description   = "domain controller for FixNGo azure.hmpp.root domain"
           os-type       = "Windows"
-          patch-manager = "forth-thurs"
+          "Patch Group" = "ad-fixngo-prod-2"
         }
       }
       ad-hmpp-rdlic = {
@@ -80,7 +80,7 @@ locals {
           domain-name   = "azure.hmpp.root"
           description   = "remote desktop licensing server for FixNGo azure.hmpp.root domain"
           os-type       = "Windows"
-          patch-manager = "forth-thurs"
+          "Patch Group" = "ad-fixngo-prod-1"
         }
       }
 
@@ -98,7 +98,7 @@ locals {
           domain-name   = "azure.noms.root"
           description   = "domain controller for FixNGo azure.noms.root domain"
           os-type       = "Windows"
-          patch-manager = "second-thurs"
+          "Patch Group" = "ad-fixngo-test-1"
         }
       }
       ad-azure-dc-b = {
@@ -115,7 +115,7 @@ locals {
           domain-name   = "azure.noms.root"
           description   = "domain controller for FixNGo azure.noms.root domain"
           os-type       = "Windows"
-          patch-manager = "forth-thurs"
+          "Patch Group" = "ad-fixngo-test-2"
         }
       }
       ad-azure-rdlic = {
@@ -132,7 +132,7 @@ locals {
           domain-name   = "azure.noms.root"
           description   = "remote desktop licensing server for FixNGo azure.noms.root domain"
           os-type       = "Windows"
-          patch-manager = "second-thurs"
+          "Patch Group" = "ad-fixngo-test-1"
         }
       }
     }
@@ -943,13 +943,72 @@ locals {
       }
     }
 
-    ssm_patching = {
-      patch_schedules = {
-        second-thurs = "cron(0 21 ? * THU#2 *)"
-        forth-thurs  = "cron(0 21 ? * THU#4 *)"
+    ssm_patch_groups = {
+      # TEST: patch first DC on Tuesday (a week after patches released by Microsoft) and the second DC the following Wednesday with the same set of patches
+      # PROD: patch first DC on Thursday and the second DC the following Wednesday with the same patches as test
+      ad-fixngo-test-1 = {
+        maintenance_window_name                = "ad-fixngo-patch-manager-run-patch-baseline-test-1"
+        maintenance_window_description         = "Maintenance window for patching test FixNGo EC2s group 1"
+        maintenance_window_schedule            = "cron(00 03 ? * TUE *)"
+        patch_baseline_name                    = "WindowsPatchGroupADFixNGoTest1Baseline"
+        patch_baseline_description             = "Apply security, bugfixes and service packs to non-live FixNGo Active Directory EC2s group 1"
+        patch_baseline_rule_approve_after_days = 6
+
+        # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
+        # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
+        patch_baseline_approved_patches = [
+          "KB5143584", # Windows Server 2022 Dec 2026 OOB Cumulative Update (fixes CVE-2026-105519 & IIS2Bleed / CVE-2026-145705; supersedes KB5133464)
+          "KB5137287", # .NET Framework 3.5 & 4.8 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+          "KB5137284", # .NET Framework 3.5 & 4.8.1 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+        ]
       }
-      patch_classifications = {
-        WINDOWS = ["SecurityUpdates", "CriticalUpdates", "UpdateRollups", "ServicePacks", "Updates"]
+      ad-fixngo-test-2 = {
+        maintenance_window_name                = "ad-fixngo-patch-manager-run-patch-baseline-test-2"
+        maintenance_window_description         = "Maintenance window for patching test FixNGo EC2s group 2"
+        maintenance_window_schedule            = "cron(00 03 ? * WED *)"
+        patch_baseline_name                    = "WindowsPatchGroupADFixNGoTest2Baseline"
+        patch_baseline_description             = "Apply security, bugfixes and service packs to non-live FixNGo Active Directory EC2s group 2, a week after group 1"
+        patch_baseline_rule_approve_after_days = 14
+
+        # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
+        # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
+        patch_baseline_approved_patches = [
+          "KB5143584", # Windows Server 2022 Dec 2026 OOB Cumulative Update (fixes CVE-2026-105519 & IIS2Bleed / CVE-2026-145705; supersedes KB5133464)
+          "KB5137287", # .NET Framework 3.5 & 4.8 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+          "KB5137284", # .NET Framework 3.5 & 4.8.1 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+        ]
+      }
+      ad-fixngo-prod-1 = {
+        maintenance_window_name                = "ad-fixngo-patch-manager-run-patch-baseline-prod-1"
+        maintenance_window_description         = "Maintenance window for patching prod FixNGo EC2s group 1"
+        maintenance_window_schedule            = "cron(00 03 ? * THU *)"
+        patch_baseline_name                    = "WindowsPatchGroupADFixNGoProd1Baseline"
+        patch_baseline_description             = "Apply security, bugfixes and service packs to live FixNGo Active Directory EC2s group 1"
+        patch_baseline_rule_approve_after_days = 8
+
+        # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
+        # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
+        patch_baseline_approved_patches = [
+          "KB5143584", # Windows Server 2022 Dec 2026 OOB Cumulative Update (fixes CVE-2026-105519 & IIS2Bleed / CVE-2026-145705; supersedes KB5133464)
+          "KB5137287", # .NET Framework 3.5 & 4.8 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+          "KB5137284", # .NET Framework 3.5 & 4.8.1 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+        ]
+      }
+      ad-fixngo-prod-2 = {
+        maintenance_window_name                = "ad-fixngo-patch-manager-run-patch-baseline-prod-2"
+        maintenance_window_description         = "Maintenance window for patching prod FixNGo EC2s group 2"
+        maintenance_window_schedule            = "cron(00 03 ? * WED *)"
+        patch_baseline_name                    = "WindowsPatchGroupADFixNGoProd2Baseline"
+        patch_baseline_description             = "Apply security, bugfixes and service packs to live FixNGo Active Directory EC2s group 2, a week after group 1"
+        patch_baseline_rule_approve_after_days = 14
+
+        # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
+        # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
+        patch_baseline_approved_patches = [
+          "KB5143584", # Windows Server 2022 Dec 2026 OOB Cumulative Update (fixes CVE-2026-105519 & IIS2Bleed / CVE-2026-145705; supersedes KB5133464)
+          "KB5137287", # .NET Framework 3.5 & 4.8 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+          "KB5137284", # .NET Framework 3.5 & 4.8.1 Dec 2026 Security Update (fixes NemesIIS / CVE-2026-142748)
+        ]
       }
     }
 
@@ -1299,29 +1358,6 @@ resource "aws_ssm_parameter" "ad_fixngo" {
   })
 }
 
-
-module "ad_fixngo_ssm_patching" {
-  #checkov:skip=CKV_TF_1:Module registry does not support commit hashes for versions; this is an internal module so commit hashes are not needed
-  source = "github.com/ministryofjustice/modernisation-platform-terraform-ssm-patching.git?ref=v5.1.0"
-  providers = {
-    aws.bucket-replication = aws
-  }
-  daily_definition_update = true
-  account_number          = local.environment_management.account_ids["core-shared-services-production"]
-  application_name        = "ad-fixngo-ssm-patching"
-  environment             = "production"
-  approval_days = {
-    production = 14
-  }
-  patch_schedules       = local.ad_fixngo.ssm_patching.patch_schedules
-  patch_classifications = local.ad_fixngo.ssm_patching.patch_classifications
-  simple_patching       = true
-  tags = merge(local.tags, {
-    name   = "ad-fixngo-ssm-patching"
-    module = "ssm-patching-module"
-  })
-}
-
 resource "aws_cloudwatch_log_group" "ad_fixngo" {
   for_each = local.ad_fixngo.cloudwatch_log_groups
 
@@ -1332,4 +1368,169 @@ resource "aws_cloudwatch_log_group" "ad_fixngo" {
   tags = merge(local.ad_fixngo.tags, {
     name = each.key
   })
+}
+
+resource "aws_ssm_maintenance_window" "ad_fixngo_definitions" {
+  cutoff            = 1
+  description       = "Automated Microsoft definition updates (antivirus etc) via AWS-InstallWindowsUpdates for FixNGo EC2s"
+  duration          = 2
+  name              = "ad-fixngo-install-windows-definition-updates"
+  schedule          = "cron(00 01 ? * * *)"
+  schedule_timezone = "Europe/London"
+
+  tags = merge(local.ad_fixngo.tags, {
+    Name = "ad-fixngo-install-windows-definition-updates"
+  })
+}
+
+resource "aws_ssm_maintenance_window_target" "ad_fixngo_definitions" {
+  description   = "Automated Microsoft definition updates (antivirus etc) via AWS-InstallWindowsUpdates for FixNGo EC2s"
+  name          = "ad-fixngo-install-windows-definition-updates"
+  resource_type = "INSTANCE"
+  window_id     = aws_ssm_maintenance_window.ad_fixngo_definitions.id
+
+  targets {
+    key    = "tag:Patch Group"
+    values = keys(local.ad_fixngo.ssm_patch_groups)
+  }
+}
+
+resource "aws_ssm_maintenance_window_task" "ad_fixngo_definitions" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  description     = "Automated Microsoft definition updates (antivirus etc) via AWS-InstallWindowsUpdates for FixNGo EC2s"
+  max_errors      = 1
+  max_concurrency = 1
+  name            = "ad-fixngo-install-windows-definition-updates"
+  task_type       = "RUN_COMMAND"
+  task_arn        = "AWS-InstallWindowsUpdates"
+  window_id       = aws_ssm_maintenance_window.ad_fixngo_definitions.id
+
+  targets {
+    key    = "WindowTargetIds"
+    values = [aws_ssm_maintenance_window_target.ad_fixngo_definitions.id]
+  }
+
+  task_invocation_parameters {
+    run_command_parameters {
+      document_version = "$LATEST"
+
+      parameter {
+        name   = "Action"
+        values = ["Install"]
+      }
+
+      parameter {
+        name   = "AllowReboot"
+        values = ["False"]
+      }
+
+      parameter {
+        name   = "Categories"
+        values = ["DefinitionUpdates"]
+      }
+    }
+  }
+}
+
+resource "aws_ssm_maintenance_window" "ad_fixngo_patch" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  cutoff            = 1
+  description       = each.value.maintenance_window_description
+  duration          = 3
+  name              = each.value.maintenance_window_name
+  schedule          = each.value.maintenance_window_schedule
+  schedule_timezone = "Europe/London"
+
+  tags = merge(local.ad_fixngo.tags, {
+    Name = each.value.maintenance_window_name
+  })
+}
+
+resource "aws_ssm_maintenance_window_target" "ad_fixngo_patch" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  description   = each.value.maintenance_window_description
+  name          = each.value.maintenance_window_name
+  resource_type = "INSTANCE"
+  window_id     = aws_ssm_maintenance_window.ad_fixngo_patch[each.key].id
+
+  targets {
+    key    = "tag:Patch Group"
+    values = [each.key]
+  }
+}
+
+resource "aws_ssm_maintenance_window_task" "ad_fixngo_patch" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  description     = each.value.maintenance_window_description
+  max_errors      = 1
+  max_concurrency = 1
+  name            = each.value.maintenance_window_name
+  task_type       = "RUN_COMMAND"
+  task_arn        = "AWS-RunPatchBaseline"
+  window_id       = aws_ssm_maintenance_window.ad_fixngo_patch[each.key].id
+
+  targets {
+    key    = "WindowTargetIds"
+    values = [aws_ssm_maintenance_window_target.ad_fixngo_patch[each.key].id]
+  }
+
+  task_invocation_parameters {
+    run_command_parameters {
+      document_version = "$LATEST"
+
+      parameter {
+        name   = "Operation"
+        values = ["Install"]
+      }
+
+      parameter {
+        name   = "RebootOption"
+        values = ["RebootIfNeeded"]
+      }
+    }
+  }
+}
+
+resource "aws_ssm_patch_baseline" "ad_fixngo" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  approved_patches = each.value.patch_baseline_approved_patches
+  description      = each.value.patch_baseline_description
+  name             = each.value.patch_baseline_name
+  operating_system = "WINDOWS"
+
+  approval_rule {
+    approve_after_days = each.value.patch_baseline_rule_approve_after_days
+    compliance_level   = "CRITICAL"
+
+    patch_filter {
+      key    = "CLASSIFICATION"
+      values = ["SecurityUpdates", "CriticalUpdates", "UpdateRollups", "ServicePacks", "Updates"]
+    }
+
+    patch_filter {
+      key    = "MSRC_SEVERITY"
+      values = ["*"]
+    }
+
+    patch_filter {
+      key    = "PRODUCT"
+      values = ["*"]
+    }
+  }
+
+  tags = merge(local.ad_fixngo.tags, {
+    Name = each.value.patch_baseline_name
+  })
+}
+
+resource "aws_ssm_patch_group" "ad_fixngo" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  baseline_id = aws_ssm_patch_baseline.ad_fixngo[each.key].id
+  patch_group = each.key
 }
