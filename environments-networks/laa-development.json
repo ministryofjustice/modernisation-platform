@@ -23,7 +23,6 @@
           "laa-enterprise-service-bus-development",
           "laa-oem-development",
           "laa-pui-secure-browser-development",
-          "laa-stabilisation-cdc-poc-development",
           "maat-development",
           "maatdb-development",
           "mlra-development",
@@ -49,7 +48,9 @@
       "com.amazonaws.eu-west-2.ecr.dkr",
       "com.amazonaws.eu-west-2.logs"
     ],
-    "additional_private_zones": ["aws.prd.legalservices.gov.uk"],
+    "additional_private_zones": [
+      "aws.prd.legalservices.gov.uk"
+    ],
     "additional_vpcs": [],
     "dns_zone_extend": []
   }

@@ -296,7 +296,6 @@ expected :=
               "laa-enterprise-service-bus-development",
               "laa-oem-development",
               "laa-pui-secure-browser-development",
-              "laa-stabilisation-cdc-poc-development",
               "maat-development",
               "maatdb-development",
               "mlra-development",

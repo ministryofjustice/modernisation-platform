@@ -1,29 +1,6 @@
 {
   "account-type": "member",
-  "environments": [
-    {
-      "name": "development",
-      "access": [
-        {
-          "sso_group_name": "laa-stabilisation-cdc",
-          "level": "sandbox"
-        },
-        {
-          "sso_group_name": "v1-hub20-developers",
-          "level": "sandbox"
-        },
-        {
-          "sso_group_name": "laa-ccms-ebs-developers",
-          "level": "developer"
-        },
-        {
-          "sso_group_name": "laa-sre-admins",
-          "level": "sandbox"
-        }
-      ],
-      "nuke": "exclude"
-    }
-  ],
+  "environments": [],
   "tags": {
     "application": "laa-stabilisation-cdc-poc",
     "business-unit": "LAA",
@@ -31,6 +8,8 @@
     "owner": "wendy.calverley@digital.justice.gov.uk",
     "critical-national-infrastructure": false
   },
-  "github-oidc-team-repositories": ["ministryofjustice/laa-cdc-replacement"],
+  "github-oidc-team-repositories": [
+    "ministryofjustice/laa-cdc-replacement"
+  ],
   "go-live-date": ""
 }
