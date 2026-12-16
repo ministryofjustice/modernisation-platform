@@ -1,5 +1,11 @@
 {
   "account-type": "member",
+  "components": [
+    {
+      "name": "load-testing",
+      "sso_group_name": "laa-ccms-developers"
+    }
+  ],
   "environments": [
     {
       "name": "development",
