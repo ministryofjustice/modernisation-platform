@@ -18,7 +18,6 @@ locals {
     "laa-enterprise-service-bus",
     "laa-oem",
     "laa-pui-secure-browser",
-    "laa-stabilisation-cdc-poc",
     "maat",
     "maatdb",
     "mlra",

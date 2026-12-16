@@ -119,7 +119,6 @@ updates:
       - "/terraform/environments/laa-new-workspaces"
       - "/terraform/environments/laa-oem"
       - "/terraform/environments/laa-pui-secure-browser"
-      - "/terraform/environments/laa-stabilisation-cdc-poc"
       - "/terraform/environments/laa-workspaces"
       - "/terraform/environments/london-unpaid-work"
       - "/terraform/environments/long-term-storage"
