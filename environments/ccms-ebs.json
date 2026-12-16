@@ -97,6 +97,10 @@
         {
           "sso_group_name": "laa-ccms-qat",
           "level": "s3-upload"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-data-access"
         }
       ]
     },
@@ -147,6 +151,10 @@
         {
           "sso_group_name": "laa-ccms-security-testing-kpmg",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-data-access"
         }
       ]
     },
