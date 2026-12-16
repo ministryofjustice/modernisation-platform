@@ -2,6 +2,9 @@
   "account-type": "member",
   "components": [
     {
+      "name": "manual-intervention"
+    },
+    {
       "name": "pull-from-presigned-url"
     },
     {

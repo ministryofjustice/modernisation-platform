@@ -62,6 +62,10 @@
           "level": "quicksight-admin"
         },
         {
+          "sso_group_name": "azure-aws-sso-analytical-platform-engineers",
+          "level": "mwaa-user"
+        },
+        {
           "sso_group_name": "analytical-platform-airflow",
           "level": "mwaa-user"
         },
@@ -98,6 +102,10 @@
           "level": "quicksight-admin"
         },
         {
+          "sso_group_name": "azure-aws-sso-analytical-platform-engineers",
+          "level": "mwaa-user"
+        },
+        {
           "sso_group_name": "analytical-platform-airflow",
           "level": "mwaa-user"
         },
@@ -131,6 +139,10 @@
         {
           "sso_group_name": "azure-aws-sso-analytical-platform-engineers",
           "level": "quicksight-admin"
+        },
+        {
+          "sso_group_name": "azure-aws-sso-analytical-platform-engineers",
+          "level": "mwaa-user"
         },
         {
           "sso_group_name": "analytical-platform-airflow",

@@ -6,6 +6,7 @@
 # Private links or links requiring authentication or escalated permissions
 https://github.com/ministryofjustice/deployment-tgw
 https://github-community.service.justice.gov.uk/repository-standards/modernisation-platform
+https://github-community.service.justice.gov.uk/repository-standards/technical-standard/repositories/
 https://github.com/ministryofjustice/modernisation-platform-environments/security/code-scanning
 https://github.com/ministryofjustice/modernisation-platform-environments/settings/environments
 https://github.com/ministryofjustice/modernisation-platform-github/actions/workflows/terraform-github.yml

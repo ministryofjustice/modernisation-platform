@@ -40,6 +40,14 @@
           "level": "instance-access"
         },
         {
+          "sso_group_name": "nomis-access-development",
+          "level": "instance-access"
+        },
+        {
+          "sso_group_name": "azure-aws-sso-nomis-access-development",
+          "level": "instance-access"
+        },
+        {
           "sso_group_name": "azure-aws-sso-digital-studio-operations",
           "level": "developer"
         }
@@ -80,6 +88,14 @@
         },
         {
           "sso_group_name": "azure-aws-sso-nomis-access",
+          "level": "instance-access"
+        },
+        {
+          "sso_group_name": "nomis-access-test",
+          "level": "instance-access"
+        },
+        {
+          "sso_group_name": "azure-aws-sso-nomis-access-test",
           "level": "instance-access"
         },
         {
@@ -126,6 +142,14 @@
           "level": "instance-access"
         },
         {
+          "sso_group_name": "nomis-access-preproduction",
+          "level": "instance-access"
+        },
+        {
+          "sso_group_name": "azure-aws-sso-nomis-access-preproduction",
+          "level": "instance-access"
+        },
+        {
           "sso_group_name": "azure-aws-sso-digital-studio-operations",
           "level": "developer"
         }
@@ -167,6 +191,14 @@
         },
         {
           "sso_group_name": "azure-aws-sso-nomis-access",
+          "level": "instance-access"
+        },
+        {
+          "sso_group_name": "nomis-access-production",
+          "level": "instance-access"
+        },
+        {
+          "sso_group_name": "azure-aws-sso-nomis-access-production",
           "level": "instance-access"
         },
         {

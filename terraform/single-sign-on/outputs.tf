@@ -105,3 +105,7 @@ output "em_reconciliation_approver_permission_set_arn" {
   value       = aws_ssoadmin_permission_set.em_reconciliation_approver.arn
 }
 
+
+output "s3_data_access" {
+  value = aws_ssoadmin_permission_set.modernisation_platform_s3_data_access.arn
+}

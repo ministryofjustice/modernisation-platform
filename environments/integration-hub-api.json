@@ -2,6 +2,9 @@
   "account-type": "member",
   "components": [
     {
+      "name": "ardoq-api"
+    },
+    {
       "name": "benefit-checker-api"
     },
     {
