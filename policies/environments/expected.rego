@@ -83,7 +83,6 @@ expected :=
     "laa-new-workspaces",
     "laa-oem",
     "laa-pui-secure-browser",
-    "laa-stabilisation-cdc-poc",
     "laa-workspaces",
     "london-unpaid-work",
     "long-term-storage",
