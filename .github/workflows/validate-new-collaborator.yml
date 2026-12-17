@@ -20,7 +20,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
-    uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@e871a076bef153a7d88291992f745cff81b54443 # v6.5.1
+    uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
     secrets:
       MODERNISATION_PLATFORM_ACCOUNT_NUMBER: ${{ secrets.MODERNISATION_PLATFORM_ACCOUNT_NUMBER }}
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Decrypt GitHub App private key
-        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@e871a076bef153a7d88291992f745cff81b54443 # v6.5.1
+        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
         with:
           mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
