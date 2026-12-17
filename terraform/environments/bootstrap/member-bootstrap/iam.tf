@@ -267,6 +267,40 @@ data "aws_iam_policy_document" "member-access-compute" {
     ]
     resources = ["*"]
   }
+  # Only grant IoT and Cognito identity pool permissions for ccms-pui load testing (AWS Distributed Load Testing v4.3.8)
+  statement {
+    sid    = "CcmsPuiLoadTestingIotCognitoIdentity"
+    effect = "Allow"
+    actions = [
+      "cognito-identity:CreateIdentityPool",
+      "cognito-identity:DeleteIdentityPool",
+      "cognito-identity:DescribeIdentityPool",
+      "cognito-identity:GetIdentityPoolRoles",
+      "cognito-identity:ListTagsForResource",
+      "cognito-identity:SetIdentityPoolRoles",
+      "cognito-identity:TagResource",
+      "cognito-identity:UntagResource",
+      "cognito-identity:UpdateIdentityPool",
+      "cognito-sync:SetCognitoEvents",
+      "cognito-sync:SetIdentityPoolConfiguration",
+      "iot:CreatePolicy",
+      "iot:CreatePolicyVersion",
+      "iot:DeletePolicy",
+      "iot:DeletePolicyVersion",
+      "iot:GetPolicy",
+      "iot:ListPolicyVersions",
+      "iot:ListTagsForResource",
+      "iot:SetDefaultPolicyVersion",
+      "iot:TagResource",
+      "iot:UntagResource"
+    ]
+    resources = ["*"]
+    condition {
+      test     = "StringEquals"
+      variable = "aws:PrincipalAccount"
+      values   = [local.environment_management.account_ids["ccms-pui-development"]]
+    }
+  }
 }
 
 # Policy 2: Data and Analytics Services
