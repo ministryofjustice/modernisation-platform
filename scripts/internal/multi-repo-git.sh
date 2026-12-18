@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 set -Eeo pipefail
 
 main_directory="modernisation-platform-repos"
@@ -16,16 +16,16 @@ get_mp_repos () {
 }
 
 git_clone () {
-	git clone git@github.com:ministryofjustice/$1.git $main_directory/$1
+	git clone "git@github.com:ministryofjustice/$1.git" "$main_directory/$1"
 }
 
 clone_mp_repos () {
-  mkdir $main_directory
+  mkdir "$main_directory"
   mp_repos=$(get_mp_repos)
   
   for repo in $mp_repos; do
 	  echo "Cloning for $repo"
-	  git_clone $repo
+	  git_clone "$repo"
   done
 }
 
@@ -61,11 +61,11 @@ create_pr () {
 iterate_mp_repos () {
   command=$1
   argument="$2"
-  for dir in ./$main_directory/*; do
+  for dir in "./$main_directory"/*; do
       if [ -d "$dir" ]; then
           echo "Running for $dir"
           echo "$command $dir $argument"
-          $command $dir "$argument"
+          "$command" "$dir" "$argument"
       fi
   done
 }
