@@ -1,7 +1,7 @@
 ---
 owner_slack: "#modernisation-platform"
 title: RDS Instance Module
-last_reviewed_on: 2026-06-18
+last_reviewed_on: 2026-12-18
 review_in: 6 months
 ---
 
@@ -35,7 +35,7 @@ The following shows the smallest set of inputs required to create an RDS instanc
 
 ```hcl
 module "rds" {
-  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=v0.5.0"
+  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=14f1ecaa17686a0854e7c689e63ff11f024707ea" # v0.6.1
 
   application_name    = local.application_name
   vpc_id              = local.vpc_id
@@ -58,7 +58,7 @@ All other inputs will use their defaults (20 GiB gp3 storage, `db.t3.medium` ins
 
 ```hcl
 module "rds" {
-  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=v0.5.0"
+  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=14f1ecaa17686a0854e7c689e63ff11f024707ea" # v0.6.1
 
   application_name  = local.application_name
   vpc_id            = local.vpc_id
@@ -104,42 +104,42 @@ To use this module you must:
 
 ## Key inputs
 
-| Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| `application_name` | Name of the application | `string` | — | yes |
-| `vpc_id` | VPC ID where the RDS instance will be deployed | `string` | — | yes |
-| `monitoring_role_arn` | ARN of the IAM role for Enhanced Monitoring | `string` | — | yes |
-| `tags` | Common tags applied to all resources | `map(string)` | — | yes |
-| `db_engine` | Database engine type (e.g. `postgres`, `mysql`, `mariadb`, `oracle-se2`, `sqlserver-se`) | `string` | — | yes |
-| `db_engine_version` | Database engine version | `string` | — | yes |
-| `db_instance_class` | RDS instance class | `string` | `"db.t3.medium"` | no |
-| `db_allocated_storage` | Allocated storage in GiB | `number` | `20` | no |
-| `db_max_allocated_storage` | Upper limit for storage autoscaling in GiB. Set to `0` to disable | `number` | `0` | no |
-| `db_storage_type` | Storage type (`gp2`, `gp3`, `io1`, `io2`) | `string` | `"gp3"` | no |
-| `db_iops` | Provisioned IOPS — required for `io1`/`io2` storage types (minimum 1000) | `number` | `null` | no |
-| `db_name` | Name of the initial database to create | `string` | `null` | no |
-| `db_username` | Master username for the database | `string` | `null` | no |
-| `db_parameter_group_family` | Parameter group family for SSL enforcement (e.g. `postgres16`, `mysql8.0`) | `string` | `null` | no |
-| `parameter_group_name` | Name of a pre-existing parameter group — skips module-managed group when set | `string` | `null` | no |
-| `multi_az` | Deploy across multiple Availability Zones | `bool` | `true` | no |
-| `deletion_protection` | Enable deletion protection | `bool` | `true` | no |
-| `skip_final_snapshot` | Skip final snapshot before destroy | `bool` | `false` | no |
-| `backup_retention_period` | Days to retain automated backups (`0` disables) | `number` | `7` | no |
-| `backup_window` | Preferred daily backup window in UTC | `string` | `"03:00-06:00"` | no |
-| `maintenance_window` | Preferred weekly maintenance window | `string` | `"Mon:00:00-Mon:03:00"` | no |
-| `kms_key_id` | ARN of a customer-managed KMS key for encryption | `string` | `null` | no |
-| `allowed_cidr_blocks` | CIDR blocks permitted to connect to the RDS instance | `list(string)` | `[]` | no |
-| `allowed_security_groups` | Security group IDs permitted to connect to the RDS instance | `list(string)` | `[]` | no |
-| `subnet_ids` | Explicit subnet IDs for the DB subnet group — overrides tag-based discovery | `list(string)` | `null` | no |
-| `subnet_tags` | Tags used to discover subnets for the DB subnet group | `map(string)` | `{ "Type": "data" }` | no |
-| `snapshot_identifier` | Snapshot identifier to restore from | `string` | `null` | no |
-| `replicate_source_db` | Identifier or ARN of the source instance to create a read replica from | `string` | `null` | no |
-| `performance_insights_enabled` | Enable Performance Insights | `bool` | `true` | no |
-| `performance_insights_retention_period` | Retention period for Performance Insights data in days (`7` or `731`) | `number` | `7` | no |
-| `monitoring_interval` | Enhanced Monitoring interval in seconds (`1`, `5`, `10`, `15`, `30`, or `60`) | `number` | `60` | no |
-| `opt_in_xsiam_logging` | Forward RDS CloudWatch logs to XSIAM Cortex via Kinesis Firehose | `bool` | `false` | no |
-| `xsiam_firehose_stream_name` | Kinesis Firehose stream name — required when `opt_in_xsiam_logging = true` | `string` | `null` | no |
-| `xsiam_cloudwatch_role_arn` | IAM role ARN for CloudWatch to write to Firehose — required when `opt_in_xsiam_logging = true` | `string` | `null` | no |
+| Name                                    | Description                                                                                    | Type           | Default                 | Required |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------- | ----------------------- | :------: |
+| `application_name`                      | Name of the application                                                                        | `string`       | —                       |   yes    |
+| `vpc_id`                                | VPC ID where the RDS instance will be deployed                                                 | `string`       | —                       |   yes    |
+| `monitoring_role_arn`                   | ARN of the IAM role for Enhanced Monitoring                                                    | `string`       | —                       |   yes    |
+| `tags`                                  | Common tags applied to all resources                                                           | `map(string)`  | —                       |   yes    |
+| `db_engine`                             | Database engine type (e.g. `postgres`, `mysql`, `mariadb`, `oracle-se2`, `sqlserver-se`)       | `string`       | —                       |   yes    |
+| `db_engine_version`                     | Database engine version                                                                        | `string`       | —                       |   yes    |
+| `db_instance_class`                     | RDS instance class                                                                             | `string`       | `"db.t3.medium"`        |    no    |
+| `db_allocated_storage`                  | Allocated storage in GiB                                                                       | `number`       | `20`                    |    no    |
+| `db_max_allocated_storage`              | Upper limit for storage autoscaling in GiB. Set to `0` to disable                              | `number`       | `0`                     |    no    |
+| `db_storage_type`                       | Storage type (`gp2`, `gp3`, `io1`, `io2`)                                                      | `string`       | `"gp3"`                 |    no    |
+| `db_iops`                               | Provisioned IOPS — required for `io1`/`io2` storage types (minimum 1000)                       | `number`       | `null`                  |    no    |
+| `db_name`                               | Name of the initial database to create                                                         | `string`       | `null`                  |    no    |
+| `db_username`                           | Master username for the database                                                               | `string`       | `null`                  |    no    |
+| `db_parameter_group_family`             | Parameter group family for SSL enforcement (e.g. `postgres16`, `mysql8.0`)                     | `string`       | `null`                  |    no    |
+| `parameter_group_name`                  | Name of a pre-existing parameter group — skips module-managed group when set                   | `string`       | `null`                  |    no    |
+| `multi_az`                              | Deploy across multiple Availability Zones                                                      | `bool`         | `true`                  |    no    |
+| `deletion_protection`                   | Enable deletion protection                                                                     | `bool`         | `true`                  |    no    |
+| `skip_final_snapshot`                   | Skip final snapshot before destroy                                                             | `bool`         | `false`                 |    no    |
+| `backup_retention_period`               | Days to retain automated backups (`0` disables)                                                | `number`       | `7`                     |    no    |
+| `backup_window`                         | Preferred daily backup window in UTC                                                           | `string`       | `"03:00-06:00"`         |    no    |
+| `maintenance_window`                    | Preferred weekly maintenance window                                                            | `string`       | `"Mon:00:00-Mon:03:00"` |    no    |
+| `kms_key_id`                            | ARN of a customer-managed KMS key for encryption                                               | `string`       | `null`                  |    no    |
+| `allowed_cidr_blocks`                   | CIDR blocks permitted to connect to the RDS instance                                           | `list(string)` | `[]`                    |    no    |
+| `allowed_security_groups`               | Security group IDs permitted to connect to the RDS instance                                    | `list(string)` | `[]`                    |    no    |
+| `subnet_ids`                            | Explicit subnet IDs for the DB subnet group — overrides tag-based discovery                    | `list(string)` | `null`                  |    no    |
+| `subnet_tags`                           | Tags used to discover subnets for the DB subnet group                                          | `map(string)`  | `{ "Type": "data" }`    |    no    |
+| `snapshot_identifier`                   | Snapshot identifier to restore from                                                            | `string`       | `null`                  |    no    |
+| `replicate_source_db`                   | Identifier or ARN of the source instance to create a read replica from                         | `string`       | `null`                  |    no    |
+| `performance_insights_enabled`          | Enable Performance Insights                                                                    | `bool`         | `true`                  |    no    |
+| `performance_insights_retention_period` | Retention period for Performance Insights data in days (`7` or `731`)                          | `number`       | `7`                     |    no    |
+| `monitoring_interval`                   | Enhanced Monitoring interval in seconds (`1`, `5`, `10`, `15`, `30`, or `60`)                  | `number`       | `60`                    |    no    |
+| `opt_in_xsiam_logging`                  | Forward RDS CloudWatch logs to XSIAM Cortex via Kinesis Firehose                               | `bool`         | `false`                 |    no    |
+| `xsiam_firehose_stream_name`            | Kinesis Firehose stream name — required when `opt_in_xsiam_logging = true`                     | `string`       | `null`                  |    no    |
+| `xsiam_cloudwatch_role_arn`             | IAM role ARN for CloudWatch to write to Firehose — required when `opt_in_xsiam_logging = true` | `string`       | `null`                  |    no    |
 
 For the full list of inputs see the [module README](https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance#inputs).
 
@@ -151,7 +151,7 @@ To restore an instance from an existing snapshot, set `snapshot_identifier` to t
 
 ```hcl
 module "rds" {
-  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=v0.5.0"
+  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=14f1ecaa17686a0854e7c689e63ff11f024707ea" # v0.6.1
 
   # ...other required inputs...
 
@@ -168,7 +168,7 @@ Set `replicate_source_db` to the identifier or ARN of the source instance. The m
 
 ```hcl
 module "rds_replica" {
-  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=v0.5.0"
+  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=14f1ecaa17686a0854e7c689e63ff11f024707ea" # v0.6.1
 
   # ...other required inputs...
 
@@ -184,7 +184,7 @@ To forward RDS CloudWatch logs to XSIAM Cortex, set `opt_in_xsiam_logging = true
 
 ```hcl
 module "rds" {
-  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=v0.5.0"
+  source = "git::https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance?ref=14f1ecaa17686a0854e7c689e63ff11f024707ea" # v0.6.1
 
   # ...other required inputs...
 
@@ -209,4 +209,3 @@ module "rds" {
 
 To raise an issue with this module, please create a ticket in the
 [Modernisation Platform repository](https://github.com/ministryofjustice/modernisation-platform-terraform-rds-instance/issues).
-
