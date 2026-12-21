@@ -86,6 +86,10 @@
         {
           "sso_group_name": "hmpps-pds-platform-reporting-devs",
           "level": "sandbox"
+        },
+        {
+          "sso_group_name": "hmpps-pds-platform-reference-data-devs",
+          "level": "sandbox"
         }
       ],
       "nuke": "exclude"
