@@ -29,15 +29,15 @@
           "level": "fleet-manager"
         },
         {
-          "sso_group_name": "hmpps-pds-platform-devs",
-          "level": "developer"
-        },
-        {
           "sso_group_name": "hmpps-pds-platform-data-migration-devs",
           "level": "developer"
         },
         {
           "sso_group_name": "hmpps-pds-platform-reporting-devs",
+          "level": "developer"
+        },
+        {
+          "sso_group_name": "hmpps-pds-platform-reference-data-devs",
           "level": "developer"
         },
         {
@@ -77,15 +77,15 @@
           "level": "fleet-manager"
         },
         {
-          "sso_group_name": "hmpps-pds-platform-devs",
-          "level": "developer"
-        },
-        {
           "sso_group_name": "hmpps-pds-platform-data-migration-devs",
           "level": "developer"
         },
         {
           "sso_group_name": "hmpps-pds-platform-reporting-devs",
+          "level": "developer"
+        },
+        {
+          "sso_group_name": "hmpps-pds-platform-reference-data-devs",
           "level": "developer"
         },
         {

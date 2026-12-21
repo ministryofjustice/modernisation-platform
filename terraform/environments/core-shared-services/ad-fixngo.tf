@@ -953,6 +953,7 @@ locals {
         patch_baseline_name                    = "WindowsPatchGroupADFixNGoTest1Baseline"
         patch_baseline_description             = "Apply security, bugfixes and service packs to non-live FixNGo Active Directory EC2s group 1"
         patch_baseline_rule_approve_after_days = 6
+        update_ssm_agent_schedule              = "cron(00 03 ? * WED *)"
 
         # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
         # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
@@ -969,6 +970,7 @@ locals {
         patch_baseline_name                    = "WindowsPatchGroupADFixNGoTest2Baseline"
         patch_baseline_description             = "Apply security, bugfixes and service packs to non-live FixNGo Active Directory EC2s group 2, a week after group 1"
         patch_baseline_rule_approve_after_days = 14
+        update_ssm_agent_schedule              = "cron(00 03 ? * TUE *)"
 
         # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
         # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
@@ -985,6 +987,7 @@ locals {
         patch_baseline_name                    = "WindowsPatchGroupADFixNGoProd1Baseline"
         patch_baseline_description             = "Apply security, bugfixes and service packs to live FixNGo Active Directory EC2s group 1"
         patch_baseline_rule_approve_after_days = 8
+        update_ssm_agent_schedule              = "cron(00 03 ? * WED *)"
 
         # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
         # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
@@ -1001,6 +1004,7 @@ locals {
         patch_baseline_name                    = "WindowsPatchGroupADFixNGoProd2Baseline"
         patch_baseline_description             = "Apply security, bugfixes and service packs to live FixNGo Active Directory EC2s group 2, a week after group 1"
         patch_baseline_rule_approve_after_days = 14
+        update_ssm_agent_schedule              = "cron(00 03 ? * THU *)"
 
         # Emergency overrides to bypass the 13-day approval delay for Dec 2026 zero-days.
         # Safe to remove after Dec 23, 2026 (once standard Patch Tuesday rules catch up).
@@ -1367,6 +1371,26 @@ resource "aws_cloudwatch_log_group" "ad_fixngo" {
 
   tags = merge(local.ad_fixngo.tags, {
     name = each.key
+  })
+}
+
+resource "aws_ssm_association" "ad_fixngo" {
+  for_each = local.ad_fixngo.ssm_patch_groups
+
+  apply_only_at_cron_interval = true
+  association_name            = "AWS-UpdateSSMAgent-${each.key}"
+  name                        = "AWS-UpdateSSMAgent"
+  max_concurrency             = 1
+  max_errors                  = 1
+  schedule_expression         = each.value.update_ssm_agent_schedule
+
+  targets {
+    key    = "tag:Patch Group"
+    values = [each.key]
+  }
+
+  tags = merge(local.ad_fixngo.tags, {
+    Name = "AWS-UpdateSSMAgent-${each.key}"
   })
 }
 

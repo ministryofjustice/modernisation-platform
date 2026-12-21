@@ -307,4 +307,55 @@ locals {
 
   platforms_ssh_rules_to_apply = local.apply_platforms_ssh_rules ? local.platforms_ssh_acl_rules : {}
 
+  # Custom NACL Rules for Sandbox DMS Oracle access 
+  sandbox_dms_oracle_acl_rules = {
+    sandbox_dms_oracle_ingress = {
+      cidr_block  = "10.26.16.0/21"
+      egress      = false
+      from_port   = 1521
+      to_port     = 1521
+      protocol    = "tcp"
+      rule_action = "allow"
+      rule_number = 2020
+    }
+
+    sandbox_dms_oracle_egress = {
+      cidr_block  = "10.26.16.0/21"
+      egress      = true
+      from_port   = 1024
+      to_port     = 65535
+      protocol    = "tcp"
+      rule_action = "allow"
+      rule_number = 2020
+    }
+  }
+
+  apply_sandbox_dms_oracle_rules    = var.vpc_name == "hmpps-development"
+  sandbox_dms_oracle_rules_to_apply = local.apply_sandbox_dms_oracle_rules ? local.sandbox_dms_oracle_acl_rules : {}
+
+  # Custom NACL Rules for Platform Development DMS Oracle Access 
+  platform_dms_oracle_acl_rules = {
+    platform_dms_oracle_ingress = {
+      cidr_block  = "10.26.24.0/21"
+      egress      = false
+      from_port   = 1024
+      to_port     = 65535
+      protocol    = "tcp"
+      rule_action = "allow"
+      rule_number = 2020
+    }
+
+    platform_dms_oracle_egress = {
+      cidr_block  = "10.26.24.0/21"
+      egress      = true
+      from_port   = 1521
+      to_port     = 1521
+      protocol    = "tcp"
+      rule_action = "allow"
+      rule_number = 2020
+    }
+  }
+  apply_platform_dms_oracle_rules    = var.vpc_name == "platforms-development"
+  platform_dms_oracle_rules_to_apply = local.apply_platform_dms_oracle_rules ? local.platform_dms_oracle_acl_rules : {}
+
 }

@@ -1,5 +1,11 @@
 {
   "account-type": "member",
+  "components": [
+    {
+      "name": "load-testing",
+      "sso_group_name": "laa-ccms-developers"
+    }
+  ],
   "environments": [
     {
       "name": "development",
@@ -47,6 +53,10 @@
         {
           "sso_group_name": "laa-ccms-qat",
           "level": "s3-upload"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-data-access"
         }
       ]
     },
@@ -77,6 +87,10 @@
         {
           "sso_group_name": "laa-ccms-qat",
           "level": "s3-upload"
+        },
+        {
+          "sso_group_name": "laa-ccms-qat",
+          "level": "s3-data-access"
         }
       ]
     },
