@@ -80,10 +80,6 @@
           "level": "sandbox"
         },
         {
-          "sso_group_name": "hmpps-pds-platform-devs",
-          "level": "sandbox"
-        },
-        {
           "sso_group_name": "hmpps-pds-platform-data-migration-devs",
           "level": "sandbox"
         },
