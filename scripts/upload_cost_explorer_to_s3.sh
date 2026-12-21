@@ -38,10 +38,11 @@ fi
 
 getAssumeRoleCfg() {
     account_id=$1
-    aws sts assume-role --role-arn "arn:aws:iam::${account_id}:role/ModernisationPlatformAccess" --role-session-name "test" --output json > credentials.json
-    export AWS_ACCESS_KEY_ID=$(jq -r '.Credentials.AccessKeyId' credentials.json)
-    export AWS_SECRET_ACCESS_KEY=$(jq -r '.Credentials.SecretAccessKey' credentials.json)
-    export AWS_SESSION_TOKEN=$(jq -r '.Credentials.SessionToken' credentials.json)
+    aws sts assume-role --role-arn "arn:aws:iam::${account_id}:role/ModernisationPlatformAccess" --role-session-name "test" --output json > credentials.json || return 1
+    AWS_ACCESS_KEY_ID=$(jq -er '.Credentials.AccessKeyId | strings | select(length > 0)' credentials.json) || return 1
+    AWS_SECRET_ACCESS_KEY=$(jq -er '.Credentials.SecretAccessKey | strings | select(length > 0)' credentials.json) || return 1
+    AWS_SESSION_TOKEN=$(jq -er '.Credentials.SessionToken | strings | select(length > 0)' credentials.json) || return 1
+    export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 }
 
 # Temporary file to store updated CSV content
@@ -50,10 +51,14 @@ tmp_csv_file=$(mktemp)
 # Copy header to the temporary file
 head -n 1 "$csv_file" > "$tmp_csv_file"
 
-for account_id in $(jq -r '.account_ids | to_entries[] | "\(.value)"' <<< $ENVIRONMENT_MANAGEMENT); do
-    getAssumeRoleCfg "$account_id"
-    account_name=$(jq -r ".account_ids | to_entries[] | select(.value==\"$account_id\").key" <<< $ENVIRONMENT_MANAGEMENT)
-    cost=$(aws ce get-cost-and-usage --time-period Start=$start_date,End=$end_date --granularity MONTHLY --metrics "UnblendedCost" --output json | jq -r ".ResultsByTime[].Total.UnblendedCost.Amount")
+for account_id in $(jq -r '.account_ids | to_entries[] | "\(.value)"' <<< "$ENVIRONMENT_MANAGEMENT"); do
+    if ! getAssumeRoleCfg "$account_id"; then
+        echo "Failed to obtain credentials for account $account_id" >&2
+        rm -f credentials.json "$tmp_csv_file"
+        exit 1
+    fi
+    account_name=$(jq -r ".account_ids | to_entries[] | select(.value==\"$account_id\").key" <<< "$ENVIRONMENT_MANAGEMENT")
+    cost=$(aws ce get-cost-and-usage --time-period "Start=$start_date,End=$end_date" --granularity MONTHLY --metrics "UnblendedCost" --output json | jq -r ".ResultsByTime[].Total.UnblendedCost.Amount")
     rounded_cost=$(echo "scale=2; $cost/1" | bc)
     echo "Processing account: $account_name"
     
