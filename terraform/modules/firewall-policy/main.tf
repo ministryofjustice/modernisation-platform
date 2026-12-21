@@ -24,6 +24,12 @@ resource "aws_networkfirewall_firewall_policy" "main" {
       for_each = length(var.fw_managed_rule_groups) > 0 ? toset(var.fw_managed_rule_groups) : []
       content {
         resource_arn = format("arn:aws:network-firewall:%s:aws-managed:stateful-rulegroup/%s", data.aws_region.current.name, stateful_rule_group_reference.key)
+        dynamic "override" {
+          for_each = var.fw_managed_rule_groups_alert_only ? [1] : []
+          content {
+            action = "DROP_TO_ALERT"
+          }
+        }
       }
     }
     stateless_default_actions          = ["aws:forward_to_sfe"]

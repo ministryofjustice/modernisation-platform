@@ -42,6 +42,12 @@ variable "fw_managed_rule_groups" {
   default     = []
 }
 
+variable "fw_managed_rule_groups_alert_only" {
+  description = "When true, the managed rule groups in fw_managed_rule_groups alert on matches instead of dropping them (DROP_TO_ALERT)"
+  type        = bool
+  default     = false
+}
+
 variable "fw_rules" {
   description = "JSON map of maps containing stateless firewall rules"
   type        = map(any)
