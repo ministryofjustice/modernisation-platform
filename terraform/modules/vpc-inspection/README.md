@@ -88,7 +88,7 @@
 | <a name="input_fw_home_net_ips"></a> [fw\_home\_net\_ips](#input\_fw\_home\_net\_ips) | List of strings covering firewall HOME\_NET values | `list(string)` | n/a | yes |
 | <a name="input_fw_kms_arn"></a> [fw\_kms\_arn](#input\_fw\_kms\_arn) | KMS key ARN used for firewall encryption | `string` | n/a | yes |
 | <a name="input_fw_managed_rule_groups"></a> [fw\_managed\_rule\_groups](#input\_fw\_managed\_rule\_groups) | Names of AWS managed rule groups from https://docs.aws.amazon.com/network-firewall/latest/developerguide/aws-managed-rule-groups-threat-signature.html | `list(string)` | `[]` | no |
-| <a name="input_fw_managed_rule_groups_alert_only"></a> [fw\_managed\_rule\_groups\_alert\_only](#input\_fw\_managed\_rule\_groups\_alert\_only) | When true, the managed rule groups in fw_managed_rule_groups alert on matches instead of dropping them (DROP_TO_ALERT) | `bool` | `false` | no |
+| <a name="input_fw_managed_rule_groups_alert_only"></a> [fw\_managed\_rule\_groups\_alert\_only](#input\_fw\_managed\_rule\_groups\_alert\_only) | When true, the managed rule groups in fw\_managed\_rule\_groups alert on matches instead of dropping them (DROP\_TO\_ALERT) | `bool` | `false` | no |
 | <a name="input_fw_rules"></a> [fw\_rules](#input\_fw\_rules) | JSON map of maps containing stateless firewall rules | `map(any)` | n/a | yes |
 | <a name="input_tags_common"></a> [tags\_common](#input\_tags\_common) | Ministry of Justice required tags | `map(any)` | n/a | yes |
 | <a name="input_tags_prefix"></a> [tags\_prefix](#input\_tags\_prefix) | Prefix for name tags, e.g. "live\_data" | `string` | n/a | yes |
