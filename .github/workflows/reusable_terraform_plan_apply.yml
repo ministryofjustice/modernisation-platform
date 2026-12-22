@@ -35,6 +35,16 @@ name: terraform plan apply
         required: false
         type: boolean
         default: false
+      new_vpc:
+        description: "Set to true when creating new VPCs. Runs a targeted plan/apply of new_vpc_target first, then the full plan/apply. The full plan cannot succeed until the VPCs exist."
+        required: false
+        type: boolean
+        default: false
+      new_vpc_target:
+        description: "Terraform resource address to apply first when new_vpc is true"
+        required: false
+        type: string
+        default: "module.vpc"
     secrets:
       MODERNISATION_PLATFORM_ACCOUNT_NUMBER:
         required: true
@@ -172,10 +182,28 @@ jobs:
           terraform_version: "${{ inputs.terraform_version }}"
           terraform_wrapper: false
 
+      - name: Create GitHub App token for Terraform modules
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Module repositories vary by directory and include nested dependencies.
+          permission-contents: read
+
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
+
       - name: Initialize Terraform
         env:
           WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
         run: |
+          auth=$(printf 'x-access-token:%s' "$MODULE_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/ministryofjustice/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
           bash scripts/terraform-init.sh "$WORKING_DIRECTORY"
 
       - name: Terraform Workspace Select
@@ -214,8 +242,9 @@ jobs:
         id: show
         env:
           WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          PLAN_OPTIONS: ${{ inputs.new_vpc && format('-target={0}', inputs.new_vpc_target) || '' }}
         run: |
-          bash scripts/terraform-plan.sh "$WORKING_DIRECTORY"
+          bash scripts/terraform-plan.sh "$WORKING_DIRECTORY" "$PLAN_OPTIONS"
 
       - name: Get Destroy Count
         if: github.event_name == 'pull_request'
@@ -280,6 +309,13 @@ jobs:
               issue_number,
               body: `### Terraform Plan Summary\n${identifier}${summary}`
             });
+
+      - name: terraform apply (new VPC stage)
+        if: github.event.ref == 'refs/heads/main' && inputs.new_vpc
+        env:
+          WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          NEW_VPC_TARGET: ${{ inputs.new_vpc_target }}
+        run: bash scripts/terraform-apply.sh "$WORKING_DIRECTORY" "-target=${NEW_VPC_TARGET}"
 
       - name: terraform apply
         if: github.event.ref == 'refs/heads/main'

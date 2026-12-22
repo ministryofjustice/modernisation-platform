@@ -68,6 +68,15 @@ To use the scripts, follow these steps:
 
 > Where the script has made changes to files in the MP/MP Environments repos it will have created them on a new branch with a unique name. You will need to merge these in at a later stage of the process.
 
+## Stop CloudTrail logging in the account being removed
+
+Before starting the AWS Organizational Configuration steps, stop CloudTrail logging in the account that is being deleted:
+
+1. Log into the account being removed as an admin.
+1. Go to **CloudTrail** and select **Trails**.
+1. Click the trail (`cloudtrail`).
+1. Click **Stop logging**.
+
 ## AWS Organizational Configuration
 
 > Note that a user with root account permissions will need to do this. Contact the MP teams TA/Lead Webops Engineer.

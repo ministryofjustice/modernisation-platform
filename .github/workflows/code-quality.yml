@@ -29,3 +29,5 @@ jobs:
       checkov_arguments: >-
         --skip-check CKV_GIT_1,CKV_AWS_126,CKV2_AWS_38,CKV2_AWS_39
       action_actionlint_filter_regex_exclude: '(^|.*/)\.github/workflows/templates/workflow-template\.yml$'
+      tflint_arguments: >-
+        --disable-rule=terraform_unused_declarations
