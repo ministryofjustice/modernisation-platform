@@ -35,6 +35,16 @@ name: terraform plan apply
         required: false
         type: boolean
         default: false
+      new_vpc:
+        description: "Set to true when creating new VPCs. Runs a targeted plan/apply of new_vpc_target first, then the full plan/apply. The full plan cannot succeed until the VPCs exist."
+        required: false
+        type: boolean
+        default: false
+      new_vpc_target:
+        description: "Terraform resource address to apply first when new_vpc is true"
+        required: false
+        type: string
+        default: "module.vpc"
     secrets:
       MODERNISATION_PLATFORM_ACCOUNT_NUMBER:
         required: true
@@ -232,8 +242,9 @@ jobs:
         id: show
         env:
           WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          PLAN_OPTIONS: ${{ inputs.new_vpc && format('-target={0}', inputs.new_vpc_target) || '' }}
         run: |
-          bash scripts/terraform-plan.sh "$WORKING_DIRECTORY"
+          bash scripts/terraform-plan.sh "$WORKING_DIRECTORY" "$PLAN_OPTIONS"
 
       - name: Get Destroy Count
         if: github.event_name == 'pull_request'
@@ -298,6 +309,13 @@ jobs:
               issue_number,
               body: `### Terraform Plan Summary\n${identifier}${summary}`
             });
+
+      - name: terraform apply (new VPC stage)
+        if: github.event.ref == 'refs/heads/main' && inputs.new_vpc
+        env:
+          WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          NEW_VPC_TARGET: ${{ inputs.new_vpc_target }}
+        run: bash scripts/terraform-apply.sh "$WORKING_DIRECTORY" "-target=${NEW_VPC_TARGET}"
 
       - name: terraform apply
         if: github.event.ref == 'refs/heads/main'
