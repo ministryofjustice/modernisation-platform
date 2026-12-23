@@ -13,7 +13,7 @@ allowed_business_units := [
   "Property",
   "YJB",
   "CJSE",
-  "Justice AI Unit"
+  "justice-ai-unit"
 ]
 
 allowed_access := [

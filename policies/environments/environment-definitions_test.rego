@@ -31,7 +31,7 @@ test_empty_values if {
 }
 
 test_unexpected_business_units if {
-  deny["`example.json` uses an unexpected business-unit: got `incorrect-business-unit`, expected one of: HQ, HMPPS, OPG, LAA, HMCTS, CICA, Platforms, Property, YJB, CJSE, Justice AI Unit"] with input as { "filename": "example.json", "tags": { "business-unit": "incorrect-business-unit" } }
+  deny["`example.json` uses an unexpected business-unit: got `incorrect-business-unit`, expected one of: HQ, HMPPS, OPG, LAA, HMCTS, CICA, Platforms, Property, YJB, CJSE, justice-ai-unit"] with input as { "filename": "example.json", "tags": { "business-unit": "incorrect-business-unit" } }
 }
 
 test_business_units_length if {
