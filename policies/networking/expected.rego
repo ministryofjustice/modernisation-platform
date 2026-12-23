@@ -511,6 +511,34 @@ expected :=
         "accounts": [
         ]
       }
+    },
+    "justice-ai-unit-development": {
+      "general": {
+        "cidr": "10.26.160.0/21",
+        "accounts": [
+        ]
+      }
+    },
+    "justice-ai-unit-test": {
+      "general": {
+        "cidr": "10.26.168.0/21",
+        "accounts": [
+        ]
+      }
+    },
+    "justice-ai-unit-preproduction": {
+      "general": {
+        "cidr": "10.27.160.0/21",
+        "accounts": [
+        ]
+      }
+    },
+    "justice-ai-unit-production": {
+      "general": {
+        "cidr": "10.27.176.0/21",
+        "accounts": [
+        ]
+      }
     }
   }
 }

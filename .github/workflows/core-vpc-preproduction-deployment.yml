@@ -62,6 +62,7 @@ jobs:
     with:
       working-directory: "terraform/environments/core-vpc"
       environment: "preproduction"
+      new_vpc: true
     secrets:
       MODERNISATION_PLATFORM_ACCOUNT_NUMBER: ${{ secrets.MODERNISATION_PLATFORM_ACCOUNT_NUMBER }}
       PASSPHRASE: ${{ secrets.PASSPHRASE }}

@@ -50,8 +50,8 @@
 | 10.26.136.0 | /21  | -                                                    |
 | 10.26.144.0 | /21  | yjb-development - general                            |
 | 10.26.152.0 | /21  | yjb-test - general                                   |
-| 10.26.160.0 | /21  | -                                                    |
-| 10.26.168.0 | /21  | -                                                    |
+| 10.26.160.0 | /21  | Justice AI Unit development - general                                                    |
+| 10.26.168.0 | /21  | Justice AI Unit test - general                                                    |
 | 10.26.176.0 | /21  | -                                                    |
 | 10.26.184.0 | /21  | -                                                    |
 | 10.26.192.0 | /21  | -                                                    |
@@ -90,9 +90,9 @@
 | 10.27.136.0 | /21  | core-shared-services live_data                      |
 | 10.27.144.0 | /21  | yjb-preproduction - general                         |
 | 10.27.152.0 | /21  | yjb-production - general                            |
-| 10.27.160.0 | /21  | -                                                   |
+| 10.27.160.0 | /21  | Justice AI Unit preproduction - general                                                   |
 | 10.27.168.0 | /21  | hmpps production - general secondary                |
-| 10.27.176.0 | /21  | -                                                   |
+| 10.27.176.0 | /21  | Justice AI Unit production - general                                                   |
 | 10.27.184.0 | /21  | -                                                   |
 | 10.27.192.0 | /21  | -                                                   |
 | 10.27.200.0 | /21  | -                                                   |
