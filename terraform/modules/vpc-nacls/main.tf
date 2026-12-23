@@ -80,6 +80,24 @@ resource "aws_network_acl_rule" "public_subnet_static_rules" {
   to_port        = each.value.to_port != null ? each.value.to_port : null
 }
 
+resource "aws_network_acl_rule" "public_subnet_blocked_ips" {
+  for_each = {
+    "159.26.119.67/32"  = 100
+    "18.168.1.44/32"    = 101
+    "52.56.214.195/32"  = 102
+    "13.42.111.82/32"   = 103
+    "35.177.145.184/32" = 104
+    "13.230.30.133/32"  = 105
+  }
+
+  network_acl_id = aws_network_acl.general-public.id
+  rule_number    = each.value
+  egress         = false
+  protocol       = "-1"
+  rule_action    = "deny"
+  cidr_block     = each.key
+}
+
 
 resource "aws_network_acl_rule" "public_subnet_internet_access_rules" {
   #checkov:skip=CKV_AWS_231:Verified - these rules are reasonable
