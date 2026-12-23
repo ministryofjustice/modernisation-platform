@@ -41,6 +41,7 @@ locals {
     cidr_block = v }
   ]) : []
 
+  # 100-105 = deny known malicious IPs on public subnets
   # 1000 = intra-vpc traffic
   # 2000 = inter-vpc traffic (dynamic rules)
   # 3000 = deny east-west
