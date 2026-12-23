@@ -12,7 +12,8 @@ allowed_business_units := [
   "Platforms",
   "Property",
   "YJB",
-  "CJSE"
+  "CJSE",
+  "justice-ai-unit"
 ]
 
 allowed_access := [
