@@ -226,7 +226,7 @@ body:
       required: true
   - type: markdown
     attributes:
-      value: "Valid business-unit values | HQ,HMPPS,OPG,LAA,HMCTS,CICA,Platforms,CJSE | The infrastructure-support tag should be an email address which will receive AWS Health Operations emails."
+      value: "Valid business-unit values | HQ,HMPPS,OPG,LAA,HMCTS,CICA,Platforms,CJSE,Justice AI Unit | The infrastructure-support tag should be an email address which will receive AWS Health Operations emails."
   - type: input
     id: slack-channel-placeholder
     attributes:
