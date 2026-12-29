@@ -1420,8 +1420,6 @@ resource "aws_ssm_maintenance_window_target" "ad_fixngo_definitions" {
 }
 
 resource "aws_ssm_maintenance_window_task" "ad_fixngo_definitions" {
-  for_each = local.ad_fixngo.ssm_patch_groups
-
   description     = "Automated Microsoft definition updates (antivirus etc) via AWS-InstallWindowsUpdates for FixNGo EC2s"
   max_errors      = 1
   max_concurrency = 1
