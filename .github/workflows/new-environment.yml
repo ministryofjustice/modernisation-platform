@@ -101,8 +101,27 @@ jobs:
         with:
           terraform_version: "~1"
           terraform_wrapper: false
+      - name: Create GitHub App token for Terraform module
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Token is scoped to the module repository below.
+          repositories: modernisation-platform-terraform-environments
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Run terraform init in terraform/environments
-        run: bash scripts/terraform-init.sh terraform/environments
+        env:
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$MODULE_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/ministryofjustice/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          bash scripts/terraform-init.sh terraform/environments
 
       - name: Run terraform plan in terraform/environments
         id: tf_plan
@@ -180,8 +199,27 @@ jobs:
         with:
           terraform_version: "~1"
           terraform_wrapper: false
+      - name: Create GitHub App token for Terraform module
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Token is scoped to the module repository below.
+          repositories: modernisation-platform-terraform-environments
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Run terraform init in terraform/environments
-        run: bash scripts/terraform-init.sh terraform/environments
+        env:
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$MODULE_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/ministryofjustice/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          bash scripts/terraform-init.sh terraform/environments
       - name: Run terraform apply in terraform/environments
         run: bash scripts/terraform-apply.sh terraform/environments
       - name: Slack failure notification
