@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 # This script provisions Terraform workspaces. It does not run terraform plan or terraform apply.
 #
 # You need to pass through an argument to this script:
@@ -38,7 +40,7 @@ for JSON_FILE in ${git_dir}/environments/*.json; do
       else
         TERRAFORM_PATH="${git_dir}/terraform/environments/bootstrap/${BOOTSTRAP_TYPE}"
         echo -en "BOOTSTRAP - ${BOOTSTRAP_TYPE} - ${APPLICATION}-${ENV} - ${YELLOW}CREATING${NORMAL}\n"
-        terraform -chdir="${TERRAFORM_PATH}" init > /dev/null
+        bash "${git_dir}/scripts/terraform-init.sh" "${TERRAFORM_PATH}"
         terraform -chdir="${TERRAFORM_PATH}" workspace new "${APPLICATION}-${ENV}"
       fi
     done
