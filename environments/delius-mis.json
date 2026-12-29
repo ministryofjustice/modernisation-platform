@@ -33,12 +33,24 @@
           "level": "developer"
         },
         {
+          "sso_group_name": "hmpps-pds-platform-data-migration-devs",
+          "level": "instance-access"
+        },
+        {
           "sso_group_name": "hmpps-pds-platform-reporting-devs",
           "level": "developer"
         },
         {
+          "sso_group_name": "hmpps-pds-platform-reporting-devs",
+          "level": "instance-access"
+        },
+        {
           "sso_group_name": "hmpps-pds-platform-reference-data-devs",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "hmpps-pds-platform-reference-data-devs",
+          "level": "instance-access"
         },
         {
           "sso_group_name": "national-applications-reporting-team",
@@ -81,12 +93,24 @@
           "level": "developer"
         },
         {
+          "sso_group_name": "hmpps-pds-platform-data-migration-devs",
+          "level": "instance-access"
+        },
+        {
           "sso_group_name": "hmpps-pds-platform-reporting-devs",
           "level": "developer"
         },
         {
+          "sso_group_name": "hmpps-pds-platform-reporting-devs",
+          "level": "instance-access"
+        },
+        {
           "sso_group_name": "hmpps-pds-platform-reference-data-devs",
           "level": "developer"
+        },
+        {
+          "sso_group_name": "hmpps-pds-platform-reference-data-devs",
+          "level": "instance-access"
         },
         {
           "sso_group_name": "national-applications-reporting-team",
