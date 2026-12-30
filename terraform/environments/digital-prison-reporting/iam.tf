@@ -347,12 +347,79 @@ data "aws_iam_policy_document" "circleci_iam_policy" {
 
 resource "aws_iam_policy" "circleci_iam_policy" {
   name        = "circleci_iam_policy"
-  description = "Policy for CircleCI"
+  description = "Policy for CircleCI and GitHub Actions backend CI"
   policy      = data.aws_iam_policy_document.circleci_iam_policy.json
+}
+
+# GitHub Actions OIDC role for backend CI (hmpps-reporting-workflows).
+
+locals {
+  github_actions_backend_repos = [
+    "repo:ministryofjustice/digital-prison-reporting-jobs:*",
+    "repo:ministryofjustice/digital-prison-reporting-lambdas:*",
+    "repo:ministryofjustice/digital-prison-reporting-domains:*",
+    "repo:ministryofjustice/digital-prison-reporting-thirdparty-components:*",
+    "repo:ministryofjustice/hmpps-datahub-deltalake-monitor-lambda:*",
+    "repo:ministryofjustice/hmpps-datahub-landing-zone-processing-lambda:*",
+    "repo:ministryofjustice/hmpps-dpr-multiphase-query-lambda:*",
+    "repo:ministryofjustice/hmpps-dpr-multiphase-cleanup-lambda:*",
+    "repo:ministryofjustice/hmpps-dpr-postgres-tickle-lambda:*",
+    "repo:ministryofjustice/hmpps-reporting-releases:*",
+    "repo:ministryofjustice/digital-prison-reporting-domain-builder:*",
+    "repo:ministryofjustice/digital-prison-reporting-scheduled-dataset-lambda:*",
+    "repo:ministryofjustice/digital-prison-reporting-transfer-component-ods:*",
+    "repo:ministryofjustice/digital-prison-reporting-transfer-component-redshift:*",
+    "repo:ministryofjustice/digital-prison-reporting-java-template:*",
+  ]
+}
+
+data "aws_iam_openid_connect_provider" "github_actions" {
+  url = "https://token.actions.githubusercontent.com"
+}
+
+data "aws_iam_policy_document" "github_actions_iam_assume" {
+  # checkov:skip=CKV_AWS_358: subject limited to known ministryofjustice backend repos
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [data.aws_iam_openid_connect_provider.github_actions.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = local.github_actions_backend_repos
+    }
+  }
+}
+
+resource "aws_iam_role" "github_actions_iam_role" {
+  name                 = "github_actions_iam_role"
+  assume_role_policy   = data.aws_iam_policy_document.github_actions_iam_assume.json
+  max_session_duration = 7200
+
+  tags = merge(
+    local.tags,
+    {
+      Name = "github_actions_iam_role"
+    }
+  )
 }
 
 resource "aws_iam_policy_attachment" "circleci_policy_attachment" {
   policy_arn = aws_iam_policy.circleci_iam_policy.arn
-  roles      = [aws_iam_role.circleci_iam_role.name]
-  name       = "circleci_policy_attachment"
+  roles = [
+    aws_iam_role.circleci_iam_role.name,
+    aws_iam_role.github_actions_iam_role.name,
+  ]
+  name = "circleci_policy_attachment"
 }
