@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 # This script provisions Terraform workspaces. It does not run terraform plan or terraform apply.
 #
 # You need to pass through an argument to this script:
@@ -24,21 +26,21 @@ iterate_environments_bootstrap() {
 BOOTSTRAP_TYPE="${1}"  # this value can equal (delegate-access, secure-baselines, single-sign-on or member-bootstrap)
 
 # List all state files once
-aws s3api list-objects-v2 --bucket modernisation-platform-terraform-state --prefix "environments/bootstrap/${BOOTSTRAP_TYPE}/" --query 'Contents[].Key' --output text | tr -s '[:space:]' '\n' > ${STATE_CACHE_DIR}/bootstrap_state_files.txt
+aws s3api list-objects-v2 --bucket modernisation-platform-terraform-state --prefix "environments/bootstrap/${BOOTSTRAP_TYPE}/" --query 'Contents[].Key' --output text | tr -s '[:space:]' '\n' > "${STATE_CACHE_DIR}/bootstrap_state_files.txt"
 
 # Loop through each application json file
-for JSON_FILE in ${git_dir}/environments/*.json; do
-  APPLICATION=`basename "${JSON_FILE}" .json`
+for JSON_FILE in "${git_dir}"/environments/*.json; do
+  APPLICATION=$(basename "${JSON_FILE}" .json)
 
   for ENV in $(jq -r --arg FILENAME "${APPLICATION}" '.environments[].name' "${JSON_FILE}"); do
       STATE_FILE="environments/bootstrap/${BOOTSTRAP_TYPE}/${APPLICATION}-${ENV}/terraform.tfstate"
       
-      if grep -qFx "${STATE_FILE}" ${STATE_CACHE_DIR}/bootstrap_state_files.txt; then
+      if grep -qFx "${STATE_FILE}" "${STATE_CACHE_DIR}/bootstrap_state_files.txt"; then
         echo -en "BOOTSTRAP - ${BOOTSTRAP_TYPE} - ${APPLICATION}-${ENV} - ${GREEN}EXISTS${NORMAL}\n"
       else
         TERRAFORM_PATH="${git_dir}/terraform/environments/bootstrap/${BOOTSTRAP_TYPE}"
         echo -en "BOOTSTRAP - ${BOOTSTRAP_TYPE} - ${APPLICATION}-${ENV} - ${YELLOW}CREATING${NORMAL}\n"
-        terraform -chdir="${TERRAFORM_PATH}" init > /dev/null
+        bash "${git_dir}/scripts/terraform-init.sh" "${TERRAFORM_PATH}"
         terraform -chdir="${TERRAFORM_PATH}" workspace new "${APPLICATION}-${ENV}"
       fi
     done
@@ -70,8 +72,8 @@ ENVIRONMENT_TYPE="${1}"  # this value can equal (* or an application name)
 
 # Loop through each application json file
 # List all state files with clean formatting
-aws s3api list-objects-v2 --bucket modernisation-platform-terraform-state --prefix "environments/accounts/" --query 'Contents[].Key' --output text | tr -s '[:space:]' '\n' > ${STATE_CACHE_DIR}/core_state_files.txt
-aws s3api list-objects-v2 --bucket modernisation-platform-terraform-state --prefix "environments/members/" --query 'Contents[].Key' --output text | tr -s '[:space:]' '\n' > ${STATE_CACHE_DIR}/member_state_files.txt
+aws s3api list-objects-v2 --bucket modernisation-platform-terraform-state --prefix "environments/accounts/" --query 'Contents[].Key' --output text | tr -s '[:space:]' '\n' > "${STATE_CACHE_DIR}/core_state_files.txt"
+aws s3api list-objects-v2 --bucket modernisation-platform-terraform-state --prefix "environments/members/" --query 'Contents[].Key' --output text | tr -s '[:space:]' '\n' > "${STATE_CACHE_DIR}/member_state_files.txt"
 
 for JSON_FILE in ${git_dir}/environments/${ENVIRONMENT_TYPE}.json; do
   APPLICATION=$(basename "${JSON_FILE}" .json)
@@ -84,7 +86,7 @@ for JSON_FILE in ${git_dir}/environments/${ENVIRONMENT_TYPE}.json; do
     create_tmp_terraform_files
 
     # Core repo check
-    if grep -qFx "${CORE_STATE_FILE}" ${STATE_CACHE_DIR}/core_state_files.txt; then
+    if grep -qFx "${CORE_STATE_FILE}" "${STATE_CACHE_DIR}/core_state_files.txt"; then
       echo -en "MEMBER ACCOUNT IN CORE REPO      - ${APPLICATION}-${ENV} - ${GREEN}EXISTS${NORMAL}\n"
     else
       TERRAFORM_PATH="${git_dir}/tmp"
@@ -96,7 +98,7 @@ for JSON_FILE in ${git_dir}/environments/${ENVIRONMENT_TYPE}.json; do
     # Member repo check
     create_tmp_terraform_files environments-repo
       
-    if grep -qFx "${MEMBER_STATE_FILE}" ${STATE_CACHE_DIR}/member_state_files.txt; then
+    if grep -qFx "${MEMBER_STATE_FILE}" "${STATE_CACHE_DIR}/member_state_files.txt"; then
       [[ ${ACCOUNT_TYPE} == "member" ]] && RESPONSE_TEXT="EXISTS" || RESPONSE_TEXT="CORE ACCOUNT - NOT REQUIRED IN MEMBER REPO"
       echo -en "MEMBER ACCOUNT IN ENVIRONMENTS REPO - ${APPLICATION}-${ENV} - ${GREEN}${RESPONSE_TEXT}${NORMAL}\n"
     elif [[ "${ACCOUNT_TYPE}" == "member" ]]; then
@@ -149,7 +151,7 @@ bootstrap)
   ;;
 *)
   # This must be an individual application, check if json file exists for it
-  if [ -f ${git_dir}/environments/${REQUEST_VALUE}.json ]
+  if [ -f "${git_dir}/environments/${REQUEST_VALUE}.json" ]
   then
     iterate_environments_member "${REQUEST_VALUE}"
   else

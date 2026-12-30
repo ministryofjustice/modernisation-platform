@@ -56,6 +56,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test bootstrap workspace provisioning
+        run: bash scripts/tests/provision-terraform-workspaces.sh
       - name: Decrypt Secrets
         uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
         with:
@@ -124,6 +126,58 @@ jobs:
             "$PLAN_SUMMARY" \
             '```')"
           bash scripts/update-pr-comments.sh "$PLAN"
+
+  check-bootstrap-module-init:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    needs: fetch-secrets
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: workspaces
+            directory: terraform/environments/bootstrap/delegate-access
+            repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
+          - name: secure-baselines
+            directory: terraform/environments/bootstrap/secure-baselines
+            repositories: 'modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration'
+          - name: member-bootstrap
+            directory: terraform/environments/bootstrap/member-bootstrap
+            repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
+    name: Check bootstrap module initialization (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Decrypt Secrets
+        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        with:
+          mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
+          PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      - name: Create GitHub App token for modules
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Token is scoped by the matrix repositories.
+          repositories: ${{ matrix.repositories }}
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "~1"
+          terraform_wrapper: false
+      - name: Initialize Terraform without a backend
+        env:
+          WORKING_DIRECTORY: ${{ matrix.directory }}
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
+          TF_CLI_ARGS_init: '-backend=false'
+        run: bash scripts/terraform-init.sh "$WORKING_DIRECTORY"
 
   create-environment:
     runs-on: ubuntu-latest
@@ -214,7 +268,19 @@ jobs:
         with:
           environment_management: ${{ needs.fetch-secrets.outputs.environment_management }}
           slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
+          mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      - name: Create GitHub App token for bootstrap modules
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Token is scoped to the module repositories below.
+          repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Set Account Number
         run: |
           ACCOUNT_NUMBER=$(jq -r -e '.modernisation_platform_account_id' <<< "$ENVIRONMENT_MANAGEMENT")
@@ -231,6 +297,8 @@ jobs:
           terraform_version: "~1"
           terraform_wrapper: false
       - name: Provision workspaces in terraform/environments/bootstrap/*
+        env:
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
         run: bash scripts/provision-terraform-workspaces.sh bootstrap
       - name: Provision workspaces in terraform/environments/*
         run: bash scripts/provision-terraform-workspaces.sh all-environments
@@ -394,7 +462,19 @@ jobs:
         with:
           environment_management: ${{ needs.fetch-secrets.outputs.environment_management }}
           slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
+          mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      - name: Create GitHub App token for baseline modules
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Token is scoped to the module repositories below.
+          repositories: 'modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration'
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Set Account Number
         run: |
           ACCOUNT_NUMBER=$(jq -r -e '.modernisation_platform_account_id' <<< "$ENVIRONMENT_MANAGEMENT")
@@ -418,6 +498,7 @@ jobs:
       - name: Run secure baselines
         env:
           NEW_ACCOUNT_FILES: ${{ steps.new_account.outputs.files }}
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
         run: |
           IFS=',' read -r -a accounts <<< "$NEW_ACCOUNT_FILES"
           if [[ ${#accounts[@]} -gt 0 ]]; then
@@ -692,7 +773,19 @@ jobs:
         with:
           environment_management: ${{ needs.fetch-secrets.outputs.environment_management }}
           slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
+          mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      - name: Create GitHub App token for member bootstrap modules
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ministryofjustice # zizmor: ignore[github-app] Token is scoped to the module repositories below.
+          repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Set Account Number
         run: |
           ACCOUNT_NUMBER=$(jq -r -e '.modernisation_platform_account_id' <<< "$ENVIRONMENT_MANAGEMENT")
@@ -716,6 +809,7 @@ jobs:
       - name: Run Member Bootstrap
         env:
           NEW_ACCOUNT_FILES: ${{ steps.new_account.outputs.files }}
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
         run: |
           IFS=',' read -r -a accounts <<< "$NEW_ACCOUNT_FILES"
           if [[ ${#accounts[@]} -gt 0 ]]; then
