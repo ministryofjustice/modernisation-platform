@@ -17,6 +17,7 @@ name: "Terraform: scheduled baseline - Extended Matrix"
 env:
   TF_IN_AUTOMATION: true
   AWS_REGION: "eu-west-2"
+  APP_ID: 2013696
 
 permissions: {}
 
@@ -66,7 +67,18 @@ jobs:
         uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
         with:
           environment_management: ${{ needs.fetch-secrets.outputs.environment_management }}
+          mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      - name: Create GitHub App token for delegate access module
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          repositories: modernisation-platform-terraform-cross-account-access
+          permission-contents: read
+      - name: Clear GitHub App private key
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Set Account Number
         run: |
           ACCOUNT_NUMBER=$(jq -r -e '.aws_organizations_root_account_id' <<< "$ENVIRONMENT_MANAGEMENT")
@@ -82,7 +94,10 @@ jobs:
         with:
           terraform_version: "~1"
           terraform_wrapper: false
-      - run: bash scripts/terraform-init.sh terraform/environments/bootstrap/delegate-access
+      - name: Initialize delegate access
+        env:
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
+        run: bash scripts/terraform-init.sh terraform/environments/bootstrap/delegate-access
       - id: set-matrix
         name: Set Up Matrix
         run: |
@@ -170,10 +185,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/delegate-access"
+      module_repositories: modernisation-platform-terraform-cross-account-access
       aws_role: "ModernisationPlatformGithubActionsRole"
       aws_account_id_name: "aws_organizations_root_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   delegate-access-2:
     needs: [fetch-secrets, setup-prerequisites, define-jobs]
@@ -197,10 +214,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/delegate-access"
+      module_repositories: modernisation-platform-terraform-cross-account-access
       aws_role: "ModernisationPlatformGithubActionsRole"
       aws_account_id_name: "aws_organizations_root_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   delegate-access-3:
     needs: [fetch-secrets, setup-prerequisites, define-jobs]
@@ -224,10 +243,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/delegate-access"
+      module_repositories: modernisation-platform-terraform-cross-account-access
       aws_role: "ModernisationPlatformGithubActionsRole"
       aws_account_id_name: "aws_organizations_root_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   delegate-access-4:
     needs: [fetch-secrets, setup-prerequisites, define-jobs]
@@ -251,10 +272,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/delegate-access"
+      module_repositories: modernisation-platform-terraform-cross-account-access
       aws_role: "ModernisationPlatformGithubActionsRole"
       aws_account_id_name: "aws_organizations_root_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   # secure-baselines
 
@@ -279,10 +302,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/secure-baselines"
+      module_repositories: 'modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   secure-baselines-2:
     needs: [fetch-secrets, setup-prerequisites, define-jobs, delegate-access-2]
@@ -305,10 +330,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/secure-baselines"
+      module_repositories: 'modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   secure-baselines-3:
     needs: [fetch-secrets, setup-prerequisites, define-jobs, delegate-access-3]
@@ -331,10 +358,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/secure-baselines"
+      module_repositories: 'modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   secure-baselines-4:
     needs: [fetch-secrets, setup-prerequisites, define-jobs, delegate-access-4]
@@ -357,10 +386,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/secure-baselines"
+      module_repositories: 'modernisation-platform-terraform-baselines,modernisation-platform-terraform-pagerduty-integration'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
 
   # single-sign-on
@@ -493,10 +524,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/member-bootstrap"
+      module_repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   member-bootstrap-2:
     needs: [fetch-secrets, setup-prerequisites, define-jobs, single-sign-on-2]
@@ -519,10 +552,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/member-bootstrap"
+      module_repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   member-bootstrap-3:
     needs: [fetch-secrets, setup-prerequisites, define-jobs, single-sign-on-3]
@@ -545,10 +580,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/member-bootstrap"
+      module_repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   member-bootstrap-4:
     needs: [fetch-secrets, setup-prerequisites, define-jobs, single-sign-on-4]
@@ -571,10 +608,12 @@ jobs:
       slack_webhook_url: ${{ needs.fetch-secrets.outputs.slack_webhook_url }}
       TF_WORKSPACE: "${{ matrix.workspaces }}"
       working_directory: "terraform/environments/bootstrap/member-bootstrap"
+      module_repositories: 'modernisation-platform-terraform-cross-account-access,modernisation-platform-terraform-pagerduty-integration,modernisation-platform-github-oidc-provider,modernisation-platform-github-oidc-role'
       aws_role: "github-actions-apply"
       aws_account_id_name: "modernisation_platform_account_id"
     secrets:
       PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      MP_GITHUB_APP_PRIVATE_KEY: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
 
   # update-permission-sets
 

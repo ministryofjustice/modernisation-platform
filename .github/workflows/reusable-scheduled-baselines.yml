@@ -35,6 +35,12 @@ name: Reusable Scheduled Baselines Workflow
         type: string
         description: "The terraform working directory"
 
+      module_repositories:
+        required: false
+        type: string
+        default: ""
+        description: "Repositories needed for Terraform module downloads"
+
       aws_account_id_name:
         required: true
         type: string
@@ -50,10 +56,14 @@ name: Reusable Scheduled Baselines Workflow
       PASSPHRASE:
         required: true
 
+      MP_GITHUB_APP_PRIVATE_KEY:
+        required: false
+
 permissions: {}
 
 env:
   STATE_FILE: ${{ inputs.working_directory }}/errored.tfstate
+  APP_ID: 2013696
 
 jobs:
 
@@ -77,7 +87,20 @@ jobs:
         with:
           environment_management: ${{ inputs.environment_management }}
           slack_webhook_url: ${{ inputs.slack_webhook_url }}
+          mp_github_app_private_key: ${{ secrets.MP_GITHUB_APP_PRIVATE_KEY }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
+      - name: Create GitHub App token for Terraform modules
+        if: inputs.module_repositories != ''
+        id: module-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          repositories: ${{ inputs.module_repositories }}
+          permission-contents: read
+      - name: Clear GitHub App private key
+        if: inputs.module_repositories != ''
+        run: echo "MP_GITHUB_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Set Account Number
         env:
           AWS_ACCOUNT_ID_NAME: ${{ inputs.aws_account_id_name }}
@@ -97,6 +120,7 @@ jobs:
           terraform_wrapper: false
       - env:
           WORKING_DIRECTORY: ${{ inputs.working_directory }}
+          MODULE_TOKEN: ${{ steps.module-token.outputs.token }}
         run: bash scripts/terraform-init.sh "$WORKING_DIRECTORY"
       - env:
           WORKING_DIRECTORY: ${{ inputs.working_directory }}
