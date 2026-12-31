@@ -22,12 +22,28 @@ jobs:
 
   update:
     needs: fetch-secrets
-    permissions: {}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     concurrency:
       group: update-repository-visibility
       cancel-in-progress: false
     steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: List repositories
+        id: repositories
+        run: |
+          repositories="$(bash scripts/update-repository-visibility.sh README.md --list | sort -u)"
+          {
+            echo 'names<<EOF'
+            echo "$repositories"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Decrypt secrets
         uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
         with:
@@ -41,6 +57,7 @@ jobs:
           client-id: ${{ env.APP_ID }}
           private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.repositories.outputs.names }}
           permission-metadata: read
 
       - name: Create pull request token
@@ -52,11 +69,6 @@ jobs:
           repositories: modernisation-platform
           permission-contents: write
           permission-pull-requests: write
-
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ steps.pr-token.outputs.token }}
 
       - name: Update visibility
         id: update
@@ -76,6 +88,11 @@ jobs:
       - name: Create signed commit and pull request
         if: steps.existing-pr.outputs.count == '0'
         uses: ministryofjustice/modernisation-platform-github-actions/signed-commit@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        env:
+          GH_TOKEN: ${{ steps.pr-token.outputs.token }}
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
         with:
           github_token: ${{ steps.pr-token.outputs.token }}
           git_path: README.md

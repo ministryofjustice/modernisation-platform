@@ -32,6 +32,12 @@ cat > "$temp_dir/readme" <<'EOF'
 | [ignored](https://github.com/ministryofjustice/ignored) | C | Unknown | ok |
 EOF
 chmod 644 "$temp_dir/readme"
+cp "$temp_dir/readme" "$temp_dir/expected"
+printf 'a\nb\n' > "$temp_dir/stdout"
+GH_SCENARIO=unused bash "$updater" "$temp_dir/readme" --list > "$temp_dir/stderr"
+cmp "$temp_dir/stdout" "$temp_dir/stderr"
+cmp "$temp_dir/expected" "$temp_dir/readme"
+
 cat > "$temp_dir/expected" <<'EOF'
 # Test
 ## Other useful repositories
@@ -73,6 +79,24 @@ if GH_SCENARIO=success bash "$updater" "$temp_dir/readme" > "$temp_dir/stdout" 2
 fi
 cmp "$temp_dir/expected" "$temp_dir/readme"
 grep -Fq "No repository rows found" "$temp_dir/stderr"
+if GH_SCENARIO=unused bash "$updater" "$temp_dir/readme" --list > "$temp_dir/stdout" 2> "$temp_dir/stderr"; then
+  echo "Expected listing missing rows to fail" >&2
+  exit 1
+fi
+cmp "$temp_dir/expected" "$temp_dir/readme"
+
+cat > "$temp_dir/readme" <<'EOF'
+## Other useful repositories
+| [a](https://github.com/ministryofjustice/a) | A | Public | ok |
+| [invalid](https://example.com/repo) | B | Unknown | ok |
+EOF
+cp "$temp_dir/readme" "$temp_dir/expected"
+if GH_SCENARIO=unused bash "$updater" "$temp_dir/readme" --list > "$temp_dir/stdout" 2> "$temp_dir/stderr"; then
+  echo "Expected listing invalid rows to fail" >&2
+  exit 1
+fi
+cmp "$temp_dir/expected" "$temp_dir/readme"
+grep -Fq "Invalid repository row" "$temp_dir/stderr"
 
 cp "$script_dir/../../README.md" "$temp_dir/readme"
 grep -q '^| \[.*https://github.com/ministryofjustice/' "$temp_dir/readme"

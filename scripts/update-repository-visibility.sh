@@ -3,6 +3,12 @@
 set -euo pipefail
 
 readme="${1:-README.md}"
+mode="${2:-update}"
+if [[ "$mode" != "update" && "$mode" != "--list" ]]; then
+  echo "Unknown mode: $mode" >&2
+  exit 1
+fi
+
 output="$(mktemp "${readme}.XXXXXX")"
 trap 'rm -f -- "$output"' EXIT
 cp -p -- "$readme" "$output"
@@ -27,6 +33,10 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     else
       repo="${BASH_REMATCH[1]}"
       rows=$((rows + 1))
+      if [[ "$mode" == "--list" ]]; then
+        printf '%s\n' "${repo#*/}"
+        continue
+      fi
       if result="$(gh api "repos/$repo" --jq .visibility)"; then
         case "$result" in
           public) visibility=" Public " ;;
@@ -55,7 +65,9 @@ if (( rows == 0 )); then
   exit 1
 fi
 
-mv -- "$output" "$readme"
+if [[ "$mode" != "--list" ]]; then
+  mv -- "$output" "$readme"
+fi
 if (( failures > 0 )); then
   echo "Failed to update $failures repository row(s)." >&2
   exit 1

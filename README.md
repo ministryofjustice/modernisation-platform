@@ -19,7 +19,7 @@ This repository currently holds the Modernisation Platform's:
 
 ## Other useful repositories
 
-Visibility is updated by a scheduled GitHub Action which opens a pull request for review. `Unknown` means visibility has not yet been verified. The GitHub App must be installed with access to each listed repository; inaccessible repositories retain their previous value and cause the workflow to fail.
+Visibility is updated by a scheduled GitHub Action which opens a pull request for review. `Unknown` means visibility has not yet been verified. The GitHub App must be installed with access to each listed repository; otherwise token creation or the affected lookups fail, and existing values are retained.
 
 ### Core repositories
 
