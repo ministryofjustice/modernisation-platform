@@ -1,0 +1,93 @@
+---
+name: Update repository visibility
+
+"on":
+  schedule:
+    - cron: "15 9 * * 1"
+  workflow_dispatch:
+
+permissions: read-all
+
+env:
+  APP_ID: 2013696
+
+jobs:
+  fetch-secrets:
+    uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+    secrets:
+      MODERNISATION_PLATFORM_ACCOUNT_NUMBER: ${{ secrets.MODERNISATION_PLATFORM_ACCOUNT_NUMBER }}
+      PASSPHRASE: ${{ secrets.PASSPHRASE }}
+    permissions:
+      id-token: write
+
+  update:
+    needs: fetch-secrets
+    permissions: {}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: update-repository-visibility
+      cancel-in-progress: false
+    steps:
+      - name: Decrypt secrets
+        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        with:
+          mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
+          PASSPHRASE: ${{ secrets.PASSPHRASE }}
+
+      - name: Create repository metadata token
+        id: metadata-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-metadata: read
+
+      - name: Create pull request token
+        id: pr-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_ID }}
+          private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}
+          repositories: modernisation-platform
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+
+      - name: Update visibility
+        id: update
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.metadata-token.outputs.token }}
+        run: bash scripts/update-repository-visibility.sh
+
+      - name: Check for an existing visibility pull request
+        id: existing-pr
+        env:
+          GH_TOKEN: ${{ steps.pr-token.outputs.token }}
+        run: |
+          count="$(gh pr list --state open --search 'Automated update: repository visibility in:title' --json title --jq '[.[] | select(.title == "Automated update: repository visibility")] | length')"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Create signed commit and pull request
+        if: steps.existing-pr.outputs.count == '0'
+        uses: ministryofjustice/modernisation-platform-github-actions/signed-commit@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        with:
+          github_token: ${{ steps.pr-token.outputs.token }}
+          git_path: README.md
+          pr_title: "Automated update: repository visibility"
+          pr_body: "Updates repository visibility from the GitHub API. Review the values before merging."
+
+      - name: Report pending pull request
+        if: steps.existing-pr.outputs.count != '0'
+        run: echo "An existing visibility pull request must be merged or closed before a new one is created."
+
+      - name: Report update failures
+        if: steps.update.outcome == 'failure'
+        run: |
+          echo "Some repository visibility values could not be updated; see the update step logs." >&2
+          exit 1
