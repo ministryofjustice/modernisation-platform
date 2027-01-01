@@ -164,7 +164,7 @@ jobs:
 
       - name: Create a signed commit for new accounts
         if: env.EXISTING_ACCOUNT == 'No'
-        uses: ministryofjustice/modernisation-platform-github-actions/signed-commit@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        uses: ministryofjustice/modernisation-platform-github-actions/signed-commit@4ab6f739af9efd1dc427fe23d44c13d2ebfe7bff # v6.8.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           pr_title: "Automated environment request for $APP_NAME"
@@ -173,7 +173,7 @@ jobs:
 
       - name: Commit changes for existing accounts
         if: env.EXISTING_ACCOUNT == 'Yes'
-        uses: ministryofjustice/modernisation-platform-github-actions/signed-commit@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        uses: ministryofjustice/modernisation-platform-github-actions/signed-commit@4ab6f739af9efd1dc427fe23d44c13d2ebfe7bff # v6.8.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           pr_title: "Automated environment amendment request for $APP_NAME"
