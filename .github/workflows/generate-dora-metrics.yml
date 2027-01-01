@@ -23,7 +23,7 @@ env:
 
 jobs:
     fetch-secrets:
-        uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/aws-secrets-management.yml@4ab6f739af9efd1dc427fe23d44c13d2ebfe7bff # v6.8.0
         secrets:
             MODERNISATION_PLATFORM_ACCOUNT_NUMBER: ${{ secrets.MODERNISATION_PLATFORM_ACCOUNT_NUMBER }}
             PASSPHRASE: ${{ secrets.PASSPHRASE }}
@@ -42,7 +42,7 @@ jobs:
                   persist-credentials: false
 
             - name: Decrypt Secrets
-              uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+              uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@4ab6f739af9efd1dc427fe23d44c13d2ebfe7bff # v6.8.0
               with:
                   mp_github_app_private_key: ${{ needs.fetch-secrets.outputs.mp_github_app_private_key }}
                   PASSPHRASE: ${{ secrets.PASSPHRASE }}
@@ -71,7 +71,7 @@ jobs:
 
             - name: Create GitHub App token
               id: app
-              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
               with:
                   client-id: ${{ env.APP_ID }}
                   private-key: ${{ env.MP_GITHUB_APP_PRIVATE_KEY }}

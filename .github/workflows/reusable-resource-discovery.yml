@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
 
       - name: Decrypt account data
-        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
+        uses: ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@4ab6f739af9efd1dc427fe23d44c13d2ebfe7bff # v6.8.0
         with:
           environment_management: ${{ inputs.environment_management }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
@@ -62,7 +62,7 @@ jobs:
           echo "account-id=$account_id" >> "$GITHUB_OUTPUT"
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: arn:aws:iam::${{ steps.account.outputs.account-id }}:role/github-actions-resource-discovery
           role-session-name: resource-discovery
